@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natalie &amp; Lukas · 2 October 2027</title>
+<meta name="description" content="Natalie & Lukas are getting married at Plaisir Wine Estate in the Cape Winelands on Saturday 2 October 2027.">
+<meta property="og:title" content="Natalie & Lukas · 2 October 2027">
+<meta property="og:description" content="Join us in the Cape Winelands for our wedding weekend.">
+<meta property="og:image" content="images/natalie-lukas.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ Palette & type ============ */
+:root{
+  --green:#839682;      /* buttons */
+  --green-dark:#6b7f6a; /* button hover */
+  --white:#ffffff;
+  --ink:#111111;
+  --muted:#5c5c5c;
+  --line:#e3e3e3;
+  --soft:#f6f6f4;       /* very light grey for status messages */
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--white);color:var(--ink);font:300 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+.eyebrow{font:500 11px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ Hero: names, then the photo (shown exactly as supplied, natural proportions) ============ */
+.hero{background:var(--white)}
+.intro h1{font-size:clamp(36px,4.2vw,64px);font-style:italic;line-height:1.15;letter-spacing:-.005em;margin:0}
+.intro h1 span{display:block}
+.intro h1 .amp{font-size:.7em;margin:.15em 0}
+.hero-photo{margin:30px auto 34px;padding:0}
+.hero-photo img{display:block;width:min(100%, 1080px, calc((100vh - 250px) * 1.2255));height:auto;margin:0 auto}
+.intro .tagline{margin:0 0 26px;font-size:17px}
+.intro h2.date{font-size:clamp(26px,2.4vw,34px);margin-bottom:6px}
+
+/* ============ Menu ============ */
+.menu-btn{position:fixed;top:22px;left:22px;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 18px;border:0;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 2px 14px rgba(0,0,0,.12);cursor:pointer;font:500 12px var(--sans);letter-spacing:.16em}
+.menu-btn span{display:block;width:16px;height:1.5px;background:var(--ink);box-shadow:0 -5px 0 var(--ink),0 5px 0 var(--ink)}
+.menu{position:fixed;inset:0;z-index:40;background:var(--white);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.menu.open{opacity:1;visibility:visible}
+.menu a{font:400 clamp(30px,4vw,44px)/1.25 var(--serif);text-decoration:none;padding:4px 16px}
+.menu a:hover{font-style:italic}
+.menu .close{position:absolute;top:22px;right:26px;background:none;border:0;color:var(--ink);font-size:34px;line-height:1;cursor:pointer;padding:6px 12px}
+
+/* ============ Right column ============ */
+.content{min-height:50vh}
+
+/* Intro (green, Joy-style info panel) */
+.intro{position:relative;overflow:hidden;background:var(--white);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 6% 70px}
+.intro .place{font-size:17px;margin:0 0 30px;opacity:.92}
+.countdown{display:flex;gap:26px;justify-content:center;margin:6px 0 36px}
+.countdown div{min-width:56px}
+.countdown b{display:block;font:400 38px/1 var(--serif)}
+.countdown small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.pills{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pill{display:inline-block;min-width:230px;padding:11px 26px;border:1px solid var(--green);border-radius:999px;text-decoration:none;font-size:15px;color:var(--ink);transition:background .2s,color .2s}
+.pill:hover{background:var(--green);color:#fff}
+.pill.solid{background:var(--green);color:#fff;font-weight:500}
+.pill.solid:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.scroll-cue{margin-top:34px;font-size:13px;letter-spacing:.12em;text-decoration:none;opacity:.85}
+.scroll-cue::after{content:"";display:block;width:26px;height:26px;margin:8px auto 0;border-right:1px solid;border-bottom:1px solid;transform:scale(.6) rotate(45deg)}
+
+/* Sections */
+section.block{padding:96px 9% 40px;text-align:center}
+.wrap{max-width:580px;margin:0 auto}
+.block h2{font-size:clamp(40px,3.6vw,54px);margin:14px 0 26px}
+.block p{margin:0 auto 16px}
+.lede{font-family:var(--serif);font-size:23px;line-height:1.5;font-style:italic;color:var(--ink)}
+.muted{color:var(--muted)}
+.rule{width:56px;height:1px;background:var(--ink);opacity:.35;margin:34px auto}
+
+/* Schedule (Joy-style days & events) */
+.day{font:400 26px/1.2 var(--serif);padding:0 0 12px;border-bottom:1px solid var(--ink);margin:56px 0 30px}
+.day:first-of-type{margin-top:10px}
+.event{padding:6px 0 30px}
+.event h3{font:500 15px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.event .time{font-size:16px;margin:0 0 8px}
+.event .note{font-size:16px}
+.event .meta{display:flex;flex-direction:column;gap:2px;font-size:15px;color:var(--muted);margin:10px 0}
+.links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.links a{text-decoration:none;border-bottom:1px dashed currentColor;padding-bottom:1px}
+
+.links a:hover{color:var(--green-dark)}
+
+/* Lower photo */
+.lower-photo{margin:70px auto 0;max-width:980px;padding:0 6%;text-align:center}
+.lower-photo img{width:auto;height:auto;max-width:100%;max-height:85vh;margin:0 auto;border:0;box-shadow:none}
+.lower-photo figcaption{margin-top:18px;font:italic 400 26px/1.3 var(--serif);color:var(--ink)}
+
+/* Stay & cards */
+.feature{background:var(--white);border:1px solid var(--line);padding:34px 30px;margin:10px 0 34px;text-align:center}
+.feature h3{font-size:32px;margin:10px 0 12px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:22px 0 4px;text-align:left;font-size:15px}
+.facts dt{font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:2px 0 0}
+.cards{display:grid;gap:0;text-align:left}
+.card{border-top:1px solid var(--line);padding:24px 0}
+.card:last-child{border-bottom:1px solid var(--line)}
+.card .tag{font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:28px;margin:6px 0 6px}
+.card p{margin:0;font-size:16px}
+.pending{display:inline-block;margin-top:22px;padding:8px 16px;border:1px solid var(--line);font-size:14px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:1px solid var(--green);border-radius:999px;padding:13px 34px;text-decoration:none;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* RSVP */
+#rsvp{padding-bottom:90px;margin-top:40px;border-top:1px solid var(--line)}
+form{text-align:left;margin-top:34px}
+fieldset{border:1px solid var(--line);background:var(--white);padding:26px 26px 18px;margin:0 0 18px}
+legend{float:left;width:100%;font:400 26px var(--serif);margin-bottom:14px;padding:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;clear:both}
+.wide{grid-column:1/-1}
+label{display:block;font-size:13px;letter-spacing:.04em}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #c8c8c8;border-radius:2px;background:#fff;font-size:16px;font-weight:300}
+textarea{min-height:84px;resize:vertical}
+.choice{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.choice label{display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid #c8c8c8;border-radius:999px;background:#fff;cursor:pointer;font-size:14px}
+.choice input{width:auto;margin:0;accent-color:var(--green)}
+.choice label:has(input:checked){border-color:var(--green);background:#f1f4f0}
+.hint{font-size:14px;color:var(--muted);margin:0 0 6px!important;clear:both}
+.meal-row{border-top:1px solid var(--line);padding:18px 0 8px}
+.meal-row:first-child{border-top:0;padding-top:6px}
+.meal-name{font:400 24px/1.2 var(--serif);margin-bottom:8px}
+.meal-label{font-size:13px}
+.meal-notes{margin-top:14px}
+.remove{background:none;border:0;padding:10px 0 0;font-size:13px;text-decoration:underline;color:var(--muted);cursor:pointer}
+.add{background:none;border:1px dashed var(--green);color:var(--green);padding:12px 20px;width:100%;cursor:pointer;margin-bottom:22px;font-size:15px}
+.form-foot{text-align:center;margin-top:24px}
+.status{margin-top:18px;padding:16px 18px;background:var(--soft);text-align:center}
+.status.error{border-left:3px solid #a4483d}
+.hp{position:absolute;left:-9999px}
+
+/* Lists of places (places to see, places to stay) */
+.places{border-top:1px solid var(--line);text-align:left;margin-top:10px}
+.places:empty{display:none}
+.place-link{display:flex;justify-content:space-between;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;font:400 26px/1.25 var(--serif)}
+.place-link span{font:300 15px var(--sans);color:var(--muted)}
+.place-link:hover{color:var(--green-dark)}
+.place-link:hover > span:last-child{color:var(--green-dark)}
+.list-head{font:400 28px/1.2 var(--serif);margin:46px 0 14px}
+.place-link .pl-name{display:flex;flex-direction:column;font:400 26px/1.25 var(--serif);color:var(--ink)}
+.place-link:hover .pl-name{color:var(--green-dark)}
+.place-link .pl-name small{font:300 14px/1.5 var(--sans);color:var(--muted);margin-top:4px}
+.place-link > span:last-child{align-self:center}
+.stay-note{font-size:14px;color:var(--muted);margin-top:28px!important}
+.place-static{cursor:default}
+.place-static:hover .pl-name{color:var(--ink)}
+.feature.tram{margin-top:56px}
+.feature.tram p{max-width:600px}
+
+/* Floating pill bar (Joy-style) */
+.floatbar{position:fixed;z-index:20;left:50%;bottom:22px;transform:translate(-50%,140%);display:flex;align-items:center;gap:8px;padding:7px 7px 7px 20px;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 4px 24px rgba(0,0,0,.16);transition:transform .35s ease,opacity .35s;opacity:0;white-space:nowrap}
+.floatbar.show{transform:translate(-50%,0);opacity:1}
+.floatbar span{font-size:13px;font-weight:500;margin-right:6px}
+.floatbar a{background:var(--green);color:#fff;text-decoration:none;font-size:13px;padding:9px 18px;border-radius:999px}
+
+footer{padding:60px 9% 110px;text-align:center;font-size:14px;color:var(--muted)}
+footer .mono{font:italic 400 40px var(--serif);color:var(--ink);display:block;margin-bottom:6px}
+
+/* ============ Mobile / tablet ============ */
+/* Pencil sketches */
+section.block{position:relative}
+/* On wide screens each sketch sits in a rail beside its section and follows the reader down it */
+.sketch-rail{--rw:min(24vw, calc((100vw - 580px) / 2 - 70px), 340px);position:absolute;top:150px;bottom:60px;width:var(--rw);pointer-events:none}
+.sketch-left{left:max(3.5%, calc(50% - 290px - 56px - var(--rw)))}
+.sketch-right{right:max(3.5%, calc(50% - 290px - 56px - var(--rw)))}
+.sketch{position:sticky;top:110px;display:block;width:100%;height:auto;mix-blend-mode:multiply;user-select:none}
+@media (max-width:1180px){
+  .sketch-rail{position:static;width:200px;margin:0 auto 18px}
+  .sketch-church{width:min(320px,100%)}
+  .sketch{position:static}
+}
+@media (max-width:960px){
+  
+  .intro{padding:84px 5% 60px}
+  .hero-photo{margin:22px auto 28px}
+  .hero-photo img{width:100%}
+  section.block{padding:72px 7% 30px}
+  .floatbar{bottom:16px}
+  .lower-photo img{border-width:8px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .fields,.facts{grid-template-columns:1fr}
+  fieldset{padding:22px 18px 14px}
+  .countdown{gap:16px}
+  .countdown b{font-size:32px}
+    .lower-photo figcaption{font-size:22px}
+}
+
+/* ============ Sketchbook styling: softer, hand-drawn type and lines to match the pencil drawings ============ */
+:root{
+  --ink:#2f2d2a;          /* graphite rather than pure black */
+  --muted:#6f6a62;
+  --line:#e2dccf;
+  --sky:#6f86b3;          /* cornflower from the sketched skies */
+  --lavender:#9a8bb8;
+  --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  --pencil:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 6%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M1 3.2C60 2.4 118 3.9 182 3 245 2.2 300 3.8 368 3.1 430 2.5 500 3.7 599 2.8%22 fill=%22none%22 stroke=%22%235e5a54%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 opacity=%22.55%22/%3E%3Cpath d=%22M4 3.9C90 3.3 160 4.4 250 3.6 340 3 430 4.2 596 3.5%22 fill=%22none%22 stroke=%22%235e5a54%22 stroke-width=%22.6%22 stroke-linecap=%22round%22 opacity=%22.3%22/%3E%3C/svg%3E");
+  --pencil-soft:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 6%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M1 3.2C60 2.5 118 3.8 182 3 245 2.3 300 3.7 368 3.1 430 2.6 500 3.6 599 2.9%22 fill=%22none%22 stroke=%22%238a857c%22 stroke-width=%221%22 stroke-linecap=%22round%22 opacity=%22.45%22/%3E%3C/svg%3E");
+}
+body{color:var(--ink)}
+.eyebrow{font:500 25px/1.15 var(--hand);letter-spacing:.01em;text-transform:none;color:var(--green-dark)}
+.intro h1{font-weight:400}
+.intro .tagline{font:italic 400 clamp(22px,2vw,27px)/1.3 var(--serif);color:var(--ink);margin-bottom:14px}
+.intro h2.date{font-style:italic}
+.countdown small{font:500 17px/1 var(--hand);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.scroll-cue{font:500 21px/1 var(--hand);letter-spacing:.02em;color:var(--green-dark)}
+.block h2::after{content:"";display:block;width:110px;height:16px;margin:16px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 16%22%3E%3Cpath d=%22M4 9c14-6 24 5 38 1s20-7 34-2 22 5 40-1%22 fill=%22none%22 stroke=%22%23839682%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M58 4c2 2 2 5 0 7M62 4c-2 2-2 5 0 7%22 fill=%22none%22 stroke=%22%239a8bb8%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 opacity=%22.8%22/%3E%3C/svg%3E") center/contain no-repeat}
+.day{font-style:italic;font-size:28px;border-bottom:0;background:var(--pencil) bottom/100% 6px no-repeat;padding-bottom:14px}
+.event h3{font:italic 500 27px/1.2 var(--serif);letter-spacing:0;text-transform:none;margin-bottom:2px}
+.event .time{font:600 23px/1.2 var(--hand);color:var(--green-dark);margin-bottom:6px}
+.links a{border-bottom:0;text-decoration:underline;text-decoration-style:dashed;text-decoration-color:#a29c91;text-underline-offset:4px}
+.card,.card:last-child{border:0;background:var(--pencil-soft) top/100% 5px no-repeat}
+.card:last-child{background:var(--pencil-soft) top/100% 5px no-repeat,var(--pencil-soft) bottom/100% 5px no-repeat}
+.card .tag,.facts dt{font:500 20px/1.2 var(--hand);letter-spacing:.01em;text-transform:none;color:var(--sky)}
+.places{border-top:0;background:var(--pencil-soft) top/100% 5px no-repeat}
+.place-link{border-bottom:0;background:var(--pencil-soft) bottom/100% 5px no-repeat}
+.place-link > span:last-child{color:var(--green-dark)}
+.pill{border-radius:28px 22px 30px 20px/22px 28px 20px 30px;border-width:1.5px}
+.btn{border-radius:28px 22px 30px 20px/22px 28px 20px 30px}
+.floatbar a{border-radius:28px 22px 30px 20px/22px 28px 20px 30px}
+.add{border-radius:10px 16px 8px 14px/14px 8px 16px 10px;border-width:1.5px}
+.feature,.pending{border-radius:10px 16px 8px 14px/14px 8px 16px 10px;border:1.5px solid var(--line)}
+#rsvp{border-top:0;background:var(--pencil-soft) top/86% 5px no-repeat}
+fieldset{border-radius:10px 16px 8px 14px/14px 8px 16px 10px;border:1.5px solid var(--line)}
+legend{font-style:italic}
+input,select,textarea{border-color:#d3ccbf;border-radius:6px 9px 5px 8px/8px 5px 9px 6px}
+input:focus,textarea:focus,select:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(131,150,130,.18)}
+.choice label{border-color:#d3ccbf;border-radius:28px 22px 30px 20px/22px 28px 20px 30px}
+.meal-row{border-top:0;background:var(--pencil-soft) top/100% 5px no-repeat}
+.meal-row:first-child{background:none}
+.meal-name{font-style:italic}
+.menu a{font-style:italic}
+.menu-btn{border-radius:28px 22px 30px 20px/22px 28px 20px 30px}
+.floatbar{border-radius:28px 22px 30px 20px/22px 28px 20px 30px}
+.floatbar span{font:500 19px/1 var(--hand)}
+footer .mono{font:600 46px/1 var(--hand);color:var(--green-dark)}
+footer{font-family:var(--sans)}
+
+/* Vineyard sketch beside the date block */
+.intro-details{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;max-width:580px}
+.hero-sketch{position:absolute;top:50%;transform:translateY(-50%);left:calc(100% + 56px);width:min(26vw, calc((100vw - 580px) / 2 - 96px), 360px);height:auto;mix-blend-mode:multiply;pointer-events:none}
+@media (max-width:1180px){
+  .hero-sketch{position:static;transform:none;width:min(340px,100%);margin:6px auto 22px;order:10}
+}
+
+
+/* Brasserie-style menu for each guest */
+.meal-row{background:none!important;padding:10px 0 14px}
+.brasserie{position:relative;background:#fdfcf8;border:1.5px solid #cfc8b8;border-radius:6px 10px 5px 9px/9px 5px 10px 6px;padding:30px 26px 22px;outline:1px solid #e3ddcf;outline-offset:-9px;text-align:center}
+.b-head{margin-bottom:8px}
+.b-for{display:block;font:500 22px/1 var(--hand);color:var(--green-dark)}
+.brasserie .b-name{display:block;font:italic 500 30px/1.2 var(--serif);margin:4px 0 0}
+.b-course{margin-top:18px}
+.b-course-title{font:500 13px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--green-dark);margin:0 0 6px;display:flex;align-items:center;gap:14px;justify-content:center}
+.b-course-title::before,.b-course-title::after{content:"";flex:0 1 70px;height:6px;background:var(--pencil) center/100% 6px no-repeat}
+.b-dish{display:block;position:relative;padding:16px 14px 18px;margin:6px 0;border-radius:8px 12px 7px 11px/11px 7px 12px 8px;cursor:pointer;transition:background .2s}
+.b-dish + .b-dish::before{content:"· · ·";position:absolute;top:-12px;left:0;right:0;color:#b9b2a5;letter-spacing:.3em;font-size:12px}
+.b-dish:hover{background:#f5f3ec}
+.b-title{display:block;font:italic 500 23px/1.25 var(--serif);color:var(--ink)}
+.b-tag{font:500 18px var(--hand);font-style:normal;color:var(--sky)}
+.b-desc{display:block;max-width:440px;margin:6px auto 12px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.b-btn{display:inline-block;padding:7px 22px;border:1.5px solid var(--green);color:var(--green-dark);font-size:14px;font-weight:400;border-radius:28px 22px 30px 20px/22px 28px 20px 30px;transition:background .2s,color .2s}
+.b-chosen{display:none}
+.b-divider{height:16px;margin:16px auto 0;width:110px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M4 9c14-6 24 5 38 1s20-7 34-2 22 5 40-1' fill='none' stroke='%23839682' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.brasserie .meal-notes{text-align:left;margin-top:22px}
+@media (max-width:560px){.brasserie{padding:26px 14px 18px}.b-dish{padding:14px 6px 16px}}
+
+/* Hero text uses the same clean font as the venue line ("Plaisir Wine Estate"); only the names stay in italic serif */
+.intro .eyebrow{font:300 17px/1.4 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--ink)}
+.intro .tagline{font:300 clamp(17px,1.5vw,19px)/1.5 var(--sans);font-style:normal;color:var(--ink);margin-bottom:10px}
+.intro h2.date{font:400 clamp(22px,2vw,27px)/1.3 var(--sans);font-style:normal;letter-spacing:.01em;margin-bottom:6px}
+.intro .countdown b{font:300 34px/1 var(--sans)}
+.intro .countdown small{font:300 13px/1 var(--sans);letter-spacing:.04em;color:var(--muted)}
+.intro .scroll-cue{font:300 15px/1 var(--sans);letter-spacing:.04em;color:var(--ink)}
+
+/* Names: upright, not italic */
+.intro h1,.intro h1 span{font-style:normal}
+
+/* Names in the same clean font as the venue line; the line above them in the handwritten green */
+.intro h1,.intro h1 span{font-family:var(--sans);font-weight:300;font-style:normal;letter-spacing:.01em}
+.intro h1{font-size:clamp(32px,3.8vw,56px);line-height:1.2}
+.intro h1 .amp{font-weight:300}
+.intro .eyebrow{font:500 clamp(26px,2.4vw,32px)/1.2 var(--hand);letter-spacing:.01em;color:var(--green-dark)}
+
+/* The Wedding Menu: one brasserie menu with a choice button per attending guest */
+#meal-section .brasserie{margin-top:4px}
+.b-head .b-name{display:block;font:italic 500 34px/1.2 var(--serif);margin-top:4px}
+.b-pick-hint{font:500 19px/1.3 var(--hand);color:var(--muted);margin:2px 0 4px!important}
+.b-dish{cursor:default}
+.b-dish:hover{background:none}
+.b-tag-line{display:block;margin:-4px 0 10px;font:italic 400 15px/1.3 var(--serif);color:var(--sky)}
+.b-static{padding-bottom:10px}
+.b-static .b-desc{margin-bottom:4px}
+.b-picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.b-pick{display:inline-block;cursor:pointer;padding:7px 20px;border:1.5px solid var(--green);color:var(--green-dark);font-size:14px;border-radius:28px 22px 30px 20px/22px 28px 20px 30px;transition:background .2s,color .2s;user-select:none}
+.b-pick:hover{background:#eef2ec}
+.b-pick .b-chosen{display:none}
+@media (hover:none){.b-pick:hover{background:none}}
+.b-pick:has(input:checked){background:var(--green);color:#fff}
+.b-pick:has(input:checked) .b-choose{display:none}
+.b-pick:has(input:checked) .b-chosen{display:inline}
+.b-pick:has(input:focus-visible){outline:2px solid var(--green);outline-offset:3px}
+.b-dish:has(.b-pick input:checked){background:#f1f4ee}
+.b-allergy-note{font:italic 400 17px/1.5 var(--serif);color:var(--ink);margin:26px auto 8px!important;max-width:460px}
+
+.b-send{margin-top:24px}
+.b-send .btn{font-size:15px;padding:13px 30px}
+.b-send-note{font-size:13px;color:var(--muted);margin:10px auto 0!important;max-width:380px}
+
+/* RSVP: find-your-invitation card */
+.rsvp-card{background:#fdfcf8;border:1.5px solid #cfc8b8;border-radius:6px 10px 5px 9px/9px 5px 10px 6px;outline:1px solid #e3ddcf;outline-offset:-9px;padding:34px 30px 30px;margin-top:30px;text-align:center}
+.rsvp-head{padding-bottom:18px;margin-bottom:22px;background:var(--pencil-soft) bottom/100% 5px no-repeat}
+.rsvp-names{display:block;font:400 32px/1.2 var(--serif)}
+.rsvp-date{display:block;margin-top:6px;font:300 15px/1.4 var(--sans);color:var(--muted)}
+.rsvp-title{font:italic 500 28px/1.2 var(--serif);margin:0 0 8px}
+.rsvp-lead{font-size:16px;margin:0 auto 18px!important;max-width:420px}
+#find-form{max-width:440px;margin:0 auto!important}
+#find-q{text-align:center;font-size:17px;padding:14px}
+.btn-wide{display:block;width:100%;margin-top:12px;padding:14px 20px;font-size:16px}
+.find-status{margin:16px auto 0!important;max-width:420px;font-size:15px;color:#8a3f35}
+.rsvp-demo{margin:14px auto 0!important;font-size:13px;color:var(--muted)}
+.invite-hello{margin:0 0 18px}
+.invite-hello .b-for{display:block;font:500 22px/1.2 var(--hand);color:var(--green-dark)}
+.invite-names{font:400 30px/1.25 var(--serif);margin:6px 0 4px}
+.not-you{background:none;border:0;padding:4px;font-size:13px;color:var(--muted);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px;cursor:pointer}
+#rsvp-form{text-align:left}
+#rsvp-form .invite-hello{text-align:center}
+#rsvp-form fieldset legend{font-style:italic}
+@media (max-width:560px){.rsvp-card{padding:28px 16px 22px}.rsvp-names{font-size:28px}}
+
+/* Invitation step: A Weekend of Celebration */
+.weekend-head{text-align:center;padding-bottom:16px;margin-bottom:8px;background:var(--pencil-soft) bottom/100% 5px no-repeat}
+.weekend-title{font:italic 500 30px/1.2 var(--serif);margin:0}
+.weekend-sub{display:block;margin-top:6px;font:300 15px var(--sans);color:var(--muted)}
+.invite-for{margin:12px 0 0!important;font-size:15px}
+.invite-for #invite-names{font-weight:400}
+.already{margin:8px auto 0!important;font:500 19px var(--hand);color:var(--green-dark)}
+.event-block{text-align:center;padding:24px 0 10px;background:var(--pencil-soft) bottom/100% 5px no-repeat;margin-bottom:6px}
+.event-name{font:italic 500 26px/1.2 var(--serif);margin:0}
+.event-date{display:block;margin-top:4px;font:300 14px var(--sans);color:var(--muted);letter-spacing:.02em}
+.event-copy{margin:12px auto 6px!important;max-width:460px;font-size:16px}
+.event-note{margin:0 auto 14px!important;font:italic 400 16px var(--serif);color:var(--muted)}
+.fri-guest,.event-block .guest{text-align:left;border:0;background:none;padding:12px 4px;margin:0}
+.fri-guest + .fri-guest,.event-block .guest + .guest{background:var(--pencil-soft) top/100% 5px no-repeat}
+.fri-name{display:block;font:italic 500 21px var(--serif);margin-bottom:4px}
+.event-block .guest legend{float:left;width:100%;font:italic 500 21px var(--serif);margin:0 0 4px;padding:0}
+.event-block .guest .choice{clear:both}
+.fri-guest + .fri-guest,.event-block .guest + .guest{padding-top:16px}
+.event-block .guest .dietary{margin-top:12px;font-size:13px}
+.event-block .guest textarea{min-height:64px}
+.reach{margin-top:22px}
+.named-note{font:italic 400 15.5px/1.6 var(--serif);color:var(--muted);text-align:center;max-width:470px;margin:18px auto 6px!important}
+.places-sub{margin:10px 0 16px}
+.inline-sketch-wrap{text-align:center;margin:48px 0 0}
+.inline-sketch-wrap .inline-sketch{position:static;display:inline-block;width:min(260px,70vw);height:auto;mix-blend-mode:multiply;transform:none;opacity:1}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>MENU</button>
+<nav class="menu" id="menu" aria-label="Site menu">
+  <button class="close" id="menu-close" aria-label="Close menu">×</button>
+  <a href="#top">Home</a>
+  <a href="#stay">Where to stay</a>
+  <a href="#travel">Getting here</a>
+  <a href="#guide">Guest guide</a>
+  <a href="#places">Places to see</a>
+  <a href="#safari">Safari</a>
+  <a href="#rsvp">RSVP</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="intro">
+    <div class="eyebrow" style="margin-bottom:18px">Join us to celebrate the wedding of</div>
+    <h1><span>Lukas Marthinus Bester</span><span class="amp">&amp;</span><span>Natalie Claudie Harten</span></h1>
+    <figure class="hero-photo">
+      <img src="images/natalie-lukas.jpg" width="2576" height="2102" alt="Natalie and Lukas smiling at each other by the sea in Cape Town, mountains behind them" fetchpriority="high">
+    </figure>
+    <div class="intro-details">
+      <p class="tagline">We can’t wait to celebrate our wedding with you.</p>
+      <h2 class="date">Saturday, 2 October 2027</h2>
+      <p class="place">Plaisir Wine Estate<br>Franschhoek · Cape Winelands · South Africa</p>
+      <img class="hero-sketch" src="images/sketches/vineyard-walk.jpg" alt="Pencil sketch of Natalie and Lukas walking hand in hand through a vineyard towards the mountains" decoding="async">
+    </div>
+    <div class="countdown" id="countdown" aria-label="Countdown to the wedding">
+      <div><b data-u="d">–</b><small>Days</small></div>
+      <div><b data-u="h">–</b><small>Hours</small></div>
+      <div><b data-u="m">–</b><small>Minutes</small></div>
+    </div>
+    <div class="pills">
+      <a class="pill solid" href="#rsvp">RSVP</a>
+      <a class="pill" href="#stay">Where to stay</a>
+      <a class="pill" href="#places">Some of our favourite places to see in the Cape</a>
+    </div>
+    <a class="scroll-cue" href="#stay">View details</a>
+  </div>
+</header>
+
+<div class="content">
+
+  <!-- Stay -->
+  <section class="block" id="stay">
+    <div class="sketch-rail sketch-left"><img class="sketch" src="images/sketches/franschhoek-toast.jpg" alt="Pencil sketch of Natalie and Lukas toasting with bubbly at a Franschhoek café overlooking the vineyards" decoding="async"></div>
+    <div class="wrap">
+      <div class="eyebrow">Join us for a little holiday in the Cape Winelands</div>
+      <h2>Where to stay</h2>
+      <p>Come a few days before, and stay a few days after if you like.</p>
+
+      <div class="places">
+        <a class="place-link" href="https://boschendal.com/stay/self-catering-accommodation/" target="_blank" rel="noopener"><span class="pl-name">Boschendal Farm Estate<small>Wine-estate cottages and farmhouses</small></span><span>↗</span></a>
+        <a class="place-link" href="https://babylonstoren.com/hotel" target="_blank" rel="noopener"><span class="pl-name">Babylonstoren<small>Luxury wine-estate accommodation</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.angala.co.za/" target="_blank" rel="noopener"><span class="pl-name">Angala Boutique Hotel<small>Luxury boutique retreat</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.lekkeslaap.co.za/accommodation/dawn-mountains-farm" target="_blank" rel="noopener"><span class="pl-name">Dawn Mountains Estate<small>Country estate accommodation</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.lekkeslaap.co.za/accommodation/paddabult" target="_blank" rel="noopener"><span class="pl-name">Paddabult Self-Catering Cottages<small>Self-catering cottages</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.booking.com/hotel/za/kimi-39-s-cottage.html" target="_blank" rel="noopener"><span class="pl-name">Kimi’s Cottage<small>Self-catering cottage</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.stationhouse.co.za/" target="_blank" rel="noopener"><span class="pl-name">Station House Simondium<small>Country guesthouse</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.oystercollection.co.za/la-fontaine/" target="_blank" rel="noopener"><span class="pl-name">La Fontaine Boutique Hotel<small>Boutique hotel in the village centre</small></span><span>↗</span></a>
+        <a class="place-link" href="https://maisonchablis.co.za/" target="_blank" rel="noopener"><span class="pl-name">Maison Chablis Guest House<small>Boutique guesthouse, walking distance to the village</small></span><span>↗</span></a>
+        <a class="place-link" href="https://aka.co.za/" target="_blank" rel="noopener"><span class="pl-name">Akademie Street Boutique Hotel<small>Luxury boutique suites in the village</small></span><span>↗</span></a>
+        <a class="place-link" href="https://colmant.co.za/the-manor-house-at-colmant/" target="_blank" rel="noopener"><span class="pl-name">The Manor House at Colmant<small>Four-bedroom manor house · 8 guests</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.lekkeslaap.co.za/accommodation/villa-simondium" target="_blank" rel="noopener"><span class="pl-name">Villa Simondium<small>Private villa · 6 adults + 2 children</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.lekkeslaap.co.za/accommodation/wildeberg-manor-house" target="_blank" rel="noopener"><span class="pl-name">Wildeberg Manor House<small>Private manor house · 8 guests</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.lekkeslaap.co.za/accommodation/la-jolie-dauphine---the-chteau" target="_blank" rel="noopener"><span class="pl-name">La Jolie Dauphine – The Château<small>Four-bedroom private château · 8 guests</small></span><span>↗</span></a>
+        <a class="place-link" href="https://fransvliet.co.za/" target="_blank" rel="noopener"><span class="pl-name">Fransvliet Manor House<small>Four-bedroom manor house · 8 guests</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.maisonlabruyere.com/" target="_blank" rel="noopener"><span class="pl-name">Maison La Bruyere<small>Four-bedroom villa · 8 adults plus children</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.lacle.co.za/stay/" target="_blank" rel="noopener"><span class="pl-name">La Clé Franschhoek<small>Luxury villas and lodge · group options</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.lekkeslaap.co.za/accommodation/cloud-fall-house" target="_blank" rel="noopener"><span class="pl-name">Le Bas De Laine<small>Six-bedroom villa · up to 12 guests</small></span><span>↗</span></a>
+        <a class="place-link" href="https://www.lekkeslaap.co.za/accommodation/franschhoek-farm-cottages" target="_blank" rel="noopener"><span class="pl-name">Franschhoek Farm Cottages<small>Several cottages · up to 23 guests across units</small></span><span>↗</span></a>
+      </div>
+      <p class="stay-note">Please check availability, minimum stays, rates and cancellation terms directly with each property. If you need step-free access, ask the property to confirm the details in writing before you book.</p>
+    </div>
+  </section>
+
+  <!-- Travel -->
+  <section class="block" id="travel">
+    <div class="sketch-rail sketch-left"><img class="sketch" src="images/sketches/basset-walk.jpg" alt="Pencil sketch of Natalie pulling a stubborn basset hound on a lead" decoding="async"></div>
+    <div class="wrap">
+      <div class="eyebrow">Find your way here</div>
+      <h2>Getting here</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Arriving</span>
+          <h3>Fly into Cape Town</h3>
+          <p>Cape Town International (CPT) is the closest airport. Franschhoek is around 45 minutes from Cape Town.</p>
+        </article>
+        <article class="card">
+          <span class="tag">The venue</span>
+          <h3>Plaisir Wine Estate</h3>
+          <p>On the R45 in the Franschhoek valley. Arrival and parking details will follow.</p>
+          <div class="links" style="justify-content:flex-start"><a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Plaisir+Wine+Estate%2C+Franschhoek" target="_blank" rel="noopener">Directions in Google Maps ↗</a></div>
+        </article>
+        <article class="card">
+          <span class="tag">Getting around</span>
+          <h3>Car hire or rides</h3>
+          <p>Hiring a car is the easiest way to explore the Winelands, and you can also use Uber in the area. On the wedding day, shuttles leave Plaisir at 13:00 for the church and bring everyone back to Plaisir afterwards. Cars can also be left at Plaisir.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guest guide -->
+  <section class="block" id="guide">
+    <div class="sketch-rail sketch-right"><img class="sketch" src="images/sketches/cricket.jpg" alt="Pencil sketch of Lukas batting at cricket" decoding="async"></div>
+    <div class="wrap">
+      <div class="eyebrow">From near and far</div>
+      <h2>Guest guide</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">What to wear</span>
+          <h3>Dress code</h3>
+          <p>Our full dress code will be shared closer to the time. As a guide, the ceremony is in church and the celebration continues in the gardens at Plaisir, so think elegant and comfortable. Shoes that are happy on grass and a warm layer for the evening are a good idea.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Little ones</span>
+          <h3>Childminding</h3>
+          <p>We adore your little ones. So that parents can relax and enjoy the celebration, we’re arranging a nanny to look after the children during the wedding. We’ll share the details of the childminding arrangements closer to the time.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Weather &amp; what to pack</span>
+          <h3>Spring in the Cape</h3>
+          <p>October days are usually mild and sunny, and evenings can be cool, so bring a layer for after dark. The wind is always a factor in the Cape, so pack something warm that won’t mind a breeze.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Before you fly</span>
+          <h3>Passports &amp; entry</h3>
+          <p>Please check the current entry requirements for your nationality well before you book. Children may require an unabridged birth certificate.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Little practicalities</span>
+          <h3>Money, plugs &amp; phones</h3>
+          <p>The currency is the South African rand (ZAR), and cards are accepted almost everywhere. South Africa mostly uses Type M and Type N plugs, so pack an adapter.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Comfort matters</span>
+          <h3>Accessibility</h3>
+          <p>Please tell us about any accessibility needs in your RSVP, and we’ll make sure you’re comfortable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Places to see -->
+  <section class="block" id="places">
+    <div class="sketch-rail sketch-left"><img class="sketch" src="images/sketches/natalie-painting.jpg" alt="Pencil sketch of Natalie painting a mountain landscape while the two cats help" decoding="async"></div>
+    <div class="wrap">
+      <div class="eyebrow">Stay a little longer</div>
+      <h2>Some of our favourite places to see in the Cape</h2>
+      <div class="places">
+        <a class="place-link" href="https://www.rupertwines.com" target="_blank" rel="noopener">L’Ormarins <span>↗</span></a>
+        <a class="place-link" href="https://boschendal.com" target="_blank" rel="noopener">Boschendal <span>↗</span></a>
+        <a class="place-link" href="https://www.la-motte.com" target="_blank" rel="noopener">La Motte <span>↗</span></a>
+        <a class="place-link" href="https://babylonstoren.com" target="_blank" rel="noopener">Babylonstoren <span>↗</span></a>
+        <a class="place-link" href="https://www.cabriere.co.za" target="_blank" rel="noopener">Haute Cabrière <span>↗</span></a>
+        <a class="place-link" href="https://ricketybridge.com" target="_blank" rel="noopener">Rickety Bridge <span>↗</span></a>
+        <a class="place-link" href="https://www.delaire.co.za" target="_blank" rel="noopener">Delaire Graff <span>↗</span></a>
+        <a class="place-link" href="https://lanzerac.co.za" target="_blank" rel="noopener">Lanzerac <span>↗</span></a>
+        <a class="place-link" href="https://www.stark-conde.co.za" target="_blank" rel="noopener">Stark-Condé <span>↗</span></a>
+        <a class="place-link" href="https://lourensford.co.za" target="_blank" rel="noopener">Lourensford <span>↗</span></a>
+        <a class="place-link" href="https://grootconstantia.co.za" target="_blank" rel="noopener">Groot Constantia <span>↗</span></a>
+        <a class="place-link" href="https://www.kleinconstantia.com" target="_blank" rel="noopener">Klein Constantia <span>↗</span></a>
+      </div>
+      <div class="inline-sketch-wrap"><img class="sketch inline-sketch" src="images/sketches/reading-cats.jpg" alt="Pencil sketch of Lukas reading on a sofa with two sleeping cats" decoding="async"></div>
+      <div class="eyebrow places-sub">Other fun activities</div>
+      <div class="places">
+        <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Lion%27s%20Head%20hiking%20trail%2C%20Cape%20Town" target="_blank" rel="noopener">Lion’s Head sunrise hike <span>↗</span></a>
+        <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Sea%20Point%20Promenade%2C%20Cape%20Town" target="_blank" rel="noopener">Sea Point Promenade coffee <span>↗</span></a>
+        <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kirstenbosch%20National%20Botanical%20Garden" target="_blank" rel="noopener">Kirstenbosch <span>↗</span></a>
+        <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Oranjezicht%20City%20Farm%20Market%2C%20Cape%20Town" target="_blank" rel="noopener">Oranjezicht market <span>↗</span></a>
+        <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ons%20Huisie%2C%20Bloubergstrand" target="_blank" rel="noopener">Bloubergstrand beach &amp; Ons Huisie <span>↗</span></a>
+        <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Boulders%20Beach%2C%20Simon%27s%20Town" target="_blank" rel="noopener">Simonstad, Boulders Beach &amp; lunch at the Brass Bell <span>↗</span></a>
+        <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Clifton%20Beach%2C%20Cape%20Town" target="_blank" rel="noopener">Clifton beach day <span>↗</span></a>
+        <a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chapman%27s%20Peak%20Drive" target="_blank" rel="noopener">Chapman’s Peak drive and fish &amp; chips at Scarborough <span>↗</span></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Safari -->
+  <section class="block" id="safari">
+    <div class="wrap">
+      <div class="eyebrow">Going further</div>
+      <h2>But I’m in Africa – where is the safari?</h2>
+      <p>For those interested in seeing the wilder side of our country, we would recommend:</p>
+      <div class="places">
+        <a class="place-link" href="https://www.aquilasafari.com" target="_blank" rel="noopener">Aquila Private Game Reserve <span>↗</span></a>
+        <a class="place-link" href="https://www.inverdoorn.com" target="_blank" rel="noopener">Inverdoorn Game Reserve <span>↗</span></a>
+        <a class="place-link" href="https://gondwanagr.co.za" target="_blank" rel="noopener">Gondwana Game Reserve <span>↗</span></a>
+        <div class="place-link place-static"><span class="pl-name">Kruger area<small>Fly from Cape Town International to Hoedspruit or Kruger Airport</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="block" id="rsvp">
+    <div class="sketch-rail sketch-right sketch-church"><img class="sketch" src="images/sketches/church-wedding.jpg" alt="Pencil sketch of Natalie and Lukas walking out of a white church after their wedding" decoding="async"></div>
+    <div class="wrap">
+      <h2>RSVP</h2>
+      <p>RSVP deadline to follow.</p>
+
+      <div class="rsvp-card">
+        <div class="rsvp-head">
+          <span class="rsvp-names">Natalie &amp; Lukas</span>
+          <span class="rsvp-date">2 October 2027 · Franschhoek</span>
+        </div>
+
+        <div id="rsvp-find">
+          <h3 class="rsvp-title">Kindly RSVP</h3>
+          <p class="rsvp-lead">Please enter your invitation code or full name to find your invitation.</p>
+          <form id="find-form" novalidate>
+            <label class="sr-only" for="find-q">Full name or invitation code</label>
+            <input id="find-q" name="q" placeholder="Full name or invitation code" autocomplete="name" maxlength="120">
+            <button class="btn btn-wide" type="submit" id="find-btn">Find my invitation</button>
+          </form>
+          <p class="find-status" id="find-status" role="status" hidden></p>
+          <p class="rsvp-demo" id="rsvp-demo" hidden>Preview only: press the button to see how a couple’s invitation looks.</p>
+        </div>
+
+      <form id="rsvp-form" novalidate hidden>
+        <div class="weekend-head">
+          <h3 class="weekend-title">A Weekend of Celebration</h3>
+          <span class="weekend-sub">Natalie &amp; Lukas · October 2027</span>
+          <p class="invite-for">For <span id="invite-names"></span> · <button type="button" class="not-you" id="not-you">Not you?</button></p>
+          <p class="already" id="already" hidden>You’ve already replied. You can update your answers below.</p>
+        </div>
+
+        <div class="event-block" id="night-before" hidden>
+          <h4 class="event-name">The Night Before</h4>
+          <span class="event-date">Friday, 1 October 2027</span>
+          <p class="event-copy">Join us for a relaxed evening of pizza, drinks and good company as we kick off our wedding weekend.</p>
+          <p class="event-note">Food and drinks will be for each guest’s own account.</p>
+          <div id="friday-list"></div>
+        </div>
+
+        <div class="event-block">
+          <h4 class="event-name">The Wedding</h4>
+          <span class="event-date">Saturday, 2 October 2027</span>
+          <p class="event-copy">We would love for you to join us as we celebrate our marriage.</p>
+          <div id="guest-list"></div>
+        </div>
+
+        <fieldset id="meal-section" hidden>
+          <legend>Dietary selections</legend>
+          <div class="brasserie">
+            <div class="b-head"><span class="b-for">Natalie &amp; Lukas</span><span class="b-name">The Wedding Menu</span></div>
+            <div class="b-course" data-course="starter"><h4 class="b-course-title">Starters</h4><p class="b-pick-hint"></p><div class="b-dishes"></div></div>
+            <div class="b-divider"></div>
+            <div class="b-course" data-course="main"><h4 class="b-course-title">The Main Course</h4><p class="b-pick-hint"></p><div class="b-dishes"></div></div>
+            <div class="b-divider"></div>
+            <div class="b-course"><h4 class="b-course-title">Dessert</h4><div class="b-dish b-static"><span class="b-title">Ice Cream Station and Croquembouche</span><span class="b-desc">Ice cream cones served throughout the evening.</span></div></div>
+            <div class="b-divider"></div>
+            <div class="b-course"><h4 class="b-course-title">Late night snacks</h4><div class="b-dish b-static"><span class="b-title">Mini Beef Boerie Rolls</span><span class="b-desc">Traditional mini beef boerewors rolls topped with a truffled tomato relish.</span></div><div class="b-dish b-static"><span class="b-title">Traditional Braaibroodjies</span><span class="b-desc">Toasted South African braaibroodjies filled with cheddar, tomato, red onion and chutney.</span></div></div>
+            <div class="b-send"><button class="btn" type="submit">Send my RSVP &amp; menu selection</button><p class="b-send-note">This sends your whole RSVP, so please check your details below are filled in.</p></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="reach">
+          <legend>How to reach you</legend>
+          <div class="fields">
+            <label class="wide">Email address<input type="email" name="email" autocomplete="email" required></label>
+            <label class="wide">Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+            <label class="wide">A note for us (optional)<textarea name="message" maxlength="2000" placeholder="Accessibility needs, or a message for us"></textarea></label>
+          </div>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        </fieldset>
+
+        <p class="named-note">We would love to celebrate this special occasion with our nearest and dearest. We kindly ask that attendance be limited to the guests named on your invitation. Thank you for understanding.</p>
+
+        <div class="form-foot"><button class="btn" type="submit" id="submit-btn">Send our RSVP</button></div>
+        <div class="status" id="status" role="status" hidden></div>
+      </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">N &amp; L</span>
+    Natalie &amp; Lukas · 02.10.2027 · With love, from the Winelands
+  </footer>
+</div>
+
+<div class="floatbar" id="floatbar" aria-hidden="true">
+  <span>2 October 2027</span>
+  <a href="#rsvp" tabindex="-1">RSVP</a>
+</div>
+
+<template id="guest-template">
+  <fieldset class="guest">
+    <legend>Guest</legend>
+    <input type="hidden" name="firstName"><input type="hidden" name="surname">
+    <div class="choice att">
+      <label><input type="radio" value="yes"> Joyfully accepts</label>
+      <label><input type="radio" value="no"> Regretfully declines</label>
+    </div>
+    <label class="dietary" hidden>Dietary requirements or allergies<textarea name="dietary" maxlength="1000" placeholder="Please let us know, or leave blank if none"></textarea></label>
+    <button type="button" class="remove" hidden>Remove</button>
+  </fieldset>
+</template>
+<template id="friday-template">
+  <div class="fri-guest">
+    <span class="fri-name"></span>
+    <div class="choice">
+      <label><input type="radio" value="yes"> I’d love to join</label>
+      <label><input type="radio" value="no"> Unfortunately, I can’t make it</label>
+    </div>
+  </div>
+</template>
+
+
+<script>
+/* ===================== SETTINGS =====================
+   RSVP_ENDPOINT: paste your Google Apps Script web-app URL here
+   (see rsvp-google-apps-script.gs). Leave empty for preview mode. */
+const RSVP_ENDPOINT = "";
+// Wedding menu: set to true to show the menu and starter/main choices in the RSVP form
+const SHOW_MENU = false;
+const WEDDING_START = new Date("2027-10-02T13:30:00+02:00"); // church ceremony
+const MAPS_URL = "https://www.google.com/maps/dir/?api=1&destination=Plaisir+Wine+Estate%2C+Franschhoek";
+/* ==================================================== */
+
+// Menu
+const menu=document.getElementById('menu'),menuBtn=document.getElementById('menu-btn');
+function setMenu(open){menu.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);if(open)menu.querySelector('a').focus()}
+menuBtn.onclick=()=>setMenu(true);
+document.getElementById('menu-close').onclick=()=>setMenu(false);
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+// Countdown
+function tick(){
+  const ms=Math.max(0,WEDDING_START-Date.now());
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  const el=document.getElementById('countdown');
+  el.querySelector('[data-u=d]').textContent=d.toLocaleString('en-ZA');
+  el.querySelector('[data-u=h]').textContent=h;
+  el.querySelector('[data-u=m]').textContent=m;
+}
+tick();setInterval(tick,30000);
+
+// Directions & calendar links
+document.querySelectorAll('.directions').forEach(a=>{a.href=MAPS_URL;a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('[data-cal]').forEach(a=>{
+  const [title,start,end,loc]=a.dataset.cal.split('|');
+  const q=new URLSearchParams({action:'TEMPLATE',text:title,dates:start+'/'+end,location:loc,ctz:'Africa/Johannesburg'});
+  a.href='https://calendar.google.com/calendar/render?'+q;a.target='_blank';a.rel='noopener';
+});
+
+// Floating RSVP bar after the intro scrolls away
+const bar=document.getElementById('floatbar'),intro=document.querySelector('.hero'),rsvp=document.getElementById('rsvp');
+let introGone=false,rsvpVisible=false;
+function upd(){bar.classList.toggle('show',introGone&&!rsvpVisible)}
+new IntersectionObserver(([e])=>{introGone=!e.isIntersecting&&e.boundingClientRect.top<0;upd()}).observe(intro);
+new IntersectionObserver(([e])=>{rsvpVisible=e.isIntersecting;upd()}).observe(rsvp);
+
+// RSVP guests
+const list=document.getElementById('guest-list');let gid=0;
+function renumber(){list.querySelectorAll('fieldset').forEach(f=>{f.querySelector('legend').textContent=(f.querySelector('[name=firstName]').value+' '+f.querySelector('[name=surname]').value).trim();f.querySelector('.remove').hidden=true})}
+const MENU={starter:[{"name": "World of Tomato Caprese Salad", "tag": "Vegetarian", "desc": "Sliced heirloom tomatoes, marinated exotic cherry tomatoes and buffalo mozzarella, served with fresh and crispy basil leaves, basil pesto dressing and ciabatta crisps."}, {"name": "Glühwein-Poached Pear Salad", "tag": "Vegetarian", "desc": "Glühwein-poached pear, blue cheese and walnuts, served with baby lettuce and dried cranberries, drizzled with a maple vinaigrette."}, {"name": "West Coast Steamed Mussels", "tag": "", "desc": "Steamed West Coast mussels in a decadent Cape Malay coconut broth, drizzled with lemon and parsley oil and accompanied by fresh garlic rolls."}, {"name": "Bread to the Table", "tag": "", "desc": "A selection of artisanal breads, accompanied by salted butter, paprika butter, chive butter, hummus, wild berry jam and rosemary and garlic-marinated Kalamata olives."}],main:[{"name": "Miso-Glazed Aubergine", "tag": "Vegan", "desc": "Miso-glazed aubergine steaks served on a bed of thyme-infused sweet potato mash, with grilled courgette batons, broccolini and a rich mushroom gravy."}, {"name": "Home-Made Beetroot Gnocchi", "tag": "Vegetarian", "desc": "Home-made beetroot gnocchi with thyme-roasted exotic mushrooms, grilled red onions and confit cherry tomatoes, served with a sage cream sauce and topped with a pecan nut crumble."}, {"name": "Slow-Roasted Pork Belly", "tag": "", "desc": "Slow-roasted pork belly served with roasted carrot purée, potato rösti, seasonal vegetables and saffron pear chutney, accompanied by crispy pork crackling nuggets and a braised mustard seed sauce."}, {"name": "Grilled Kingklip", "tag": "", "desc": "Grilled kingklip served on a lemon-infused artichoke purée, with charred fine beans, courgette batons, pickled red onion and blistered balsamic Rosa tomatoes, finished with parsley and mint oil."}, {"name": "Chicken Ballotine", "tag": "", "desc": "Chicken ballotine filled with mushrooms, sage and onion, served with pea purée, crispy potato cubes, sautéed garlic fine beans and a sage cream sauce."}, {"name": "Grilled Beef Sirloin", "tag": "", "desc": "Grilled beef sirloin served with pea purée and seasonal vegetables, accompanied by a cheese, corn and peppadew croquette and herb jus."}]};
+const mealState={};
+const mealList=document.getElementById('meal-section');
+function guestName(f,i){const n=(f.querySelector('[name=firstName]').value+' '+f.querySelector('[name=surname]').value).trim();return n||'Guest '+(i+1)}
+function firstName(f,i){return f.querySelector('[name=firstName]').value.trim()||'Guest '+(i+1)}
+function attendingGuests(){return [...list.querySelectorAll('fieldset')].map((f,i)=>({f,i,g:f.dataset.gid,att:f.querySelector('.att input:checked')})).filter(x=>!x.att||x.att.value==='yes')}
+function renderMeals(){
+  const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+  const guests=attendingGuests();
+  guests.forEach(x=>{mealState[x.g]=mealState[x.g]||{starter:'',main:''}});
+  ['starter','main'].forEach(key=>{
+    const course=mealList.querySelector(`.b-course[data-course="${key}"]`),box=course.querySelector('.b-dishes'),hint=course.querySelector('.b-pick-hint');
+    const word=key==='starter'?'starter':'main course';
+    hint.textContent=!guests.length?'Everyone on this RSVP has declined.':guests.length>1?`Tap each guest’s name to choose their ${word}.`:`Tap “Choose” to select your ${word}.`;
+    box.replaceChildren();
+    MENU[key].forEach(d=>{
+      const value=d.name+(d.tag?' ('+d.tag+')':'');
+      const dish=el('div','b-dish');
+      dish.append(el('span','b-title',d.name),el('span','b-desc',d.desc));
+      if(d.tag)dish.append(el('em','b-tag-line',d.tag));
+      if(guests.length){
+        const picks=el('div','b-picks');
+        guests.forEach(x=>{
+          const k=mealState[x.g];
+          const lab=el('label','b-pick');
+          const r=el('input','sr-only');r.type='radio';r.name=key+'-'+x.g;r.value=value;r.checked=k[key]===value;
+          r.onchange=()=>{k[key]=value;if(!x.att){const y=x.f.querySelector('.att input[value=yes]');y.checked=true;x.att=y}};
+          if(guests.length===1){lab.append(r,el('span','b-choose','Choose'),el('span','b-chosen','Chosen ✓'))}
+          else{const nm=firstName(x.f,x.i);lab.append(r,el('span','b-choose',nm),el('span','b-chosen',nm+' ✓'))}
+          lab.title=guestName(x.f,x.i);
+          picks.append(lab);
+        });
+        dish.append(picks);
+      }
+      box.append(dish);
+    });
+  });
+}
+const fridayList=document.getElementById('friday-list');
+let fridayInvited=false;
+function addGuest(first,last,prev){
+  prev=prev||{};
+  const frag=document.getElementById('guest-template').content.cloneNode(true),f=frag.querySelector('fieldset');
+  f.querySelector('[name=firstName]').value=first||'';f.querySelector('[name=surname]').value=last||'';
+  const id=String(gid++);f.dataset.gid=id;
+  const diet=f.querySelector('.dietary'),ta=diet.querySelector('textarea');ta.value=prev.dietary||'';
+  f.querySelectorAll('.att input').forEach(r=>{r.name='att'+id;r.checked=r.value===prev.attending;
+    r.onchange=()=>{diet.hidden=!(r.checked&&r.value==='yes');renderMeals()}});
+  diet.hidden=prev.attending!=='yes';
+  list.append(frag);renumber();renderMeals();
+  // The Night Before: one answer per named guest
+  const fr=document.getElementById('friday-template').content.cloneNode(true).querySelector('.fri-guest');
+  fr.dataset.gid=id;fr.querySelector('.fri-name').textContent=(first+' '+last).trim();
+  fr.querySelectorAll('input').forEach(r=>{r.name='fri'+id;r.checked=r.value===prev.friday});
+  fridayList.append(fr);
+}
+if(SHOW_MENU)document.getElementById('meal-section').hidden=false;
+
+// ---- Step 1: find the invitation in the guest list ----
+const findForm=document.getElementById('find-form'),findStatus=document.getElementById('find-status'),findBtn=document.getElementById('find-btn');
+const findBox=document.getElementById('rsvp-find'),rsvpForm=document.getElementById('rsvp-form');
+let inviteCode='';
+if(!RSVP_ENDPOINT)document.getElementById('rsvp-demo').hidden=false;
+function findMsg(m){findStatus.hidden=!m;findStatus.textContent=m||''}
+async function lookup(q){
+  if(!RSVP_ENDPOINT)return{found:true,code:'PREVIEW',invitation:'Sarah & Michael',fridayInvited:true,guests:[{firstName:'Sarah',surname:'Example'},{firstName:'Michael',surname:'Example'}]};
+  const r=await fetch(RSVP_ENDPOINT+'?action=lookup&q='+encodeURIComponent(q));
+  return r.json();
+}
+function joinNames(gs){
+  const same=gs.length>1&&gs.every(g=>g.surname===gs[0].surname);
+  const firsts=gs.map(g=>g.firstName);
+  const list=firsts.length>1?firsts.slice(0,-1).join(', ')+' & '+firsts[firsts.length-1]:firsts[0];
+  return same?list+' '+gs[0].surname:gs.map(g=>g.firstName+' '+g.surname).join(' & ');
+}
+function openInvitation(res){
+  inviteCode=res.code||'';fridayInvited=!!res.fridayInvited;
+  list.replaceChildren();fridayList.replaceChildren();Object.keys(mealState).forEach(k=>delete mealState[k]);
+  res.guests.forEach(g=>addGuest(g.firstName,g.surname,g));
+  document.getElementById('invite-names').textContent=joinNames(res.guests);
+  document.getElementById('night-before').hidden=!fridayInvited;
+  document.getElementById('already').hidden=!res.guests.some(g=>g.attending);
+  findBox.hidden=true;rsvpForm.hidden=false;status.hidden=true;
+  rsvpForm.querySelectorAll('fieldset.reach,.form-foot,.named-note').forEach(el=>el.hidden=false);
+  document.getElementById('meal-section').hidden=!SHOW_MENU;
+  try{rsvpForm.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}
+}
+findForm.onsubmit=async e=>{
+  e.preventDefault();
+  const q=document.getElementById('find-q').value.trim();
+  if(!q&&RSVP_ENDPOINT)return findMsg('Please enter your full name or the code on your invitation.');
+  findBtn.disabled=true;findBtn.textContent='Looking…';findMsg('');
+  try{
+    const res=await lookup(q);
+    if(!res||!res.found||!res.guests||!res.guests.length){findMsg('We couldn’t find that invitation. Please check the spelling of your full name, or try the code on your invitation.');return}
+    openInvitation(res);
+  }catch(err){findMsg('Something went wrong looking up your invitation. Please try again in a moment.')}
+  finally{findBtn.disabled=false;findBtn.textContent='Find my invitation'}
+};
+(async()=>{
+  let code='';try{code=new URLSearchParams(location.search).get('invite')||''}catch(_){}
+  if(!code)return;
+  document.getElementById('find-q').value=code;
+  try{const res=await lookup(code);if(res&&res.found&&res.guests&&res.guests.length){openInvitation(res);setTimeout(()=>{try{document.getElementById('rsvp').scrollIntoView()}catch(_){}} ,300)}
+      else findMsg('We couldn’t open your personal link. Please type your full name or invitation code instead.')}
+  catch(_){findMsg('We couldn’t open your personal link. Please type your full name or invitation code instead.')}
+})();
+document.getElementById('not-you').onclick=()=>{rsvpForm.hidden=true;findBox.hidden=false;findMsg('');const q=document.getElementById('find-q');q.value='';q.focus()};
+
+const form=document.getElementById('rsvp-form'),status=document.getElementById('status'),btn=document.getElementById('submit-btn');
+function show(msg,err){status.hidden=false;status.className='status'+(err?' error':'');status.textContent=msg;try{status.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
+form.onsubmit=async e=>{
+  e.preventDefault();
+  if(form.website.value)return; // spam trap
+  const guests=[...list.querySelectorAll('fieldset')].map(f=>{
+    const att=f.querySelector('.att input:checked');
+    const yes=att&&att.value==='yes',k=mealState[f.dataset.gid]||{};
+    const fr=fridayList.querySelector(`.fri-guest[data-gid="${f.dataset.gid}"] input:checked`);
+    const friday=fridayInvited&&fr?fr.value:'';
+    return{firstName:f.querySelector('[name=firstName]').value.trim(),surname:f.querySelector('[name=surname]').value.trim(),attending:att?att.value:'',friday,starter:yes?k.starter||'':'',main:yes?k.main||'':'',dietary:(yes||friday==='yes')?f.querySelector('[name=dietary]').value.trim():''}
+  });
+  {const m=guests.find(g=>fridayInvited&&!g.friday);if(m)return show(`Please let us know if ${m.firstName} can join us on Friday evening.`,true)}
+  {const m=guests.find(g=>!g.attending);if(m)return show(`Please let us know if ${m.firstName} will be joining us for the wedding.`,true)}
+  if(SHOW_MENU){const miss=guests.find(g=>g.attending==='yes'&&(!g.starter||!g.main));if(miss)return show(`Please choose a ${!miss.starter?'starter':'main course'} for ${miss.firstName} ${miss.surname}.`,true)}
+  if(!form.email.checkValidity())return show('Please add a valid email address so we can reach you.',true);
+  const payload={submittedAt:new Date().toISOString(),code:inviteCode,guests,email:form.email.value.trim(),phone:form.phone.value.trim(),message:form.message.value.trim()};
+  const yes=guests.filter(g=>g.attending==='yes').length;
+  if(!RSVP_ENDPOINT){return show(`Preview only: ${yes} attending, ${guests.length-yes} declining. Nothing was sent, because the RSVP endpoint isn’t connected yet.`)}
+  form.querySelectorAll('button[type=submit]').forEach(b=>{b.disabled=true});btn.textContent='Sending…';
+  try{
+    await fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    form.querySelectorAll('.event-block,fieldset,.form-foot,.named-note').forEach(el=>el.hidden=true);
+    show(yes?'Thank you! We can’t wait to celebrate with you.':'Thank you for letting us know. You’ll be missed!');
+  }catch(err){
+    show('Something went wrong sending your RSVP. Please try again, or contact us directly.',true);
+  }finally{form.querySelectorAll('button[type=submit]').forEach(b=>{b.disabled=false});btn.textContent='Send our RSVP'}
+};
+</script>
+</body>
+</html>
