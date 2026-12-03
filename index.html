@@ -379,12 +379,12 @@ footer{font-family:var(--sans)}
 <nav class="menu" id="menu" aria-label="Site menu">
   <button class="close" id="menu-close" aria-label="Close menu">×</button>
   <a href="#top">Home</a>
+  <a href="#rsvp">RSVP</a>
   <a href="#stay">Where to stay</a>
   <a href="#travel">Getting here</a>
   <a href="#guide">Guest guide</a>
   <a href="#places">Places to see</a>
   <a href="#safari">Safari</a>
-  <a href="#rsvp">RSVP</a>
 </nav>
 
 <header class="hero" id="top">
@@ -410,11 +410,93 @@ footer{font-family:var(--sans)}
       <a class="pill" href="#stay">Where to stay</a>
       <a class="pill" href="#places">Some of our favourite places to see in the Cape</a>
     </div>
-    <a class="scroll-cue" href="#stay">View details</a>
+    <a class="scroll-cue" href="#rsvp">View details</a>
   </div>
 </header>
 
 <div class="content">
+
+  <!-- RSVP -->
+  <section class="block" id="rsvp">
+    <div class="sketch-rail sketch-right sketch-church"><img class="sketch" src="images/sketches/church-wedding.jpg" alt="Pencil sketch of Natalie and Lukas walking out of a white church after their wedding" decoding="async"></div>
+    <div class="wrap">
+      <h2>RSVP</h2>
+      <p>RSVP deadline to follow.</p>
+
+      <div class="rsvp-card">
+        <div class="rsvp-head">
+          <span class="rsvp-names">Natalie &amp; Lukas</span>
+          <span class="rsvp-date">2 October 2027 · Franschhoek</span>
+        </div>
+
+        <div id="rsvp-find">
+          <h3 class="rsvp-title">Kindly RSVP</h3>
+          <p class="rsvp-lead">Please enter your invitation code or full name to find your invitation.</p>
+          <form id="find-form" novalidate>
+            <label class="sr-only" for="find-q">Full name or invitation code</label>
+            <input id="find-q" name="q" placeholder="Full name or invitation code" autocomplete="name" maxlength="120">
+            <button class="btn btn-wide" type="submit" id="find-btn">Find my invitation</button>
+          </form>
+          <p class="find-status" id="find-status" role="status" hidden></p>
+          <p class="rsvp-demo" id="rsvp-demo" hidden>Preview only: press the button to see how a couple’s invitation looks.</p>
+        </div>
+
+      <form id="rsvp-form" novalidate hidden>
+        <div class="weekend-head">
+          <h3 class="weekend-title">A Weekend of Celebration</h3>
+          <span class="weekend-sub">Natalie &amp; Lukas · October 2027</span>
+          <p class="invite-for">For <span id="invite-names"></span> · <button type="button" class="not-you" id="not-you">Not you?</button></p>
+          <p class="already" id="already" hidden>You’ve already replied. You can update your answers below.</p>
+        </div>
+
+        <div class="event-block" id="night-before" hidden>
+          <h4 class="event-name">The Night Before</h4>
+          <span class="event-date">Friday, 1 October 2027</span>
+          <p class="event-copy">Join us for a relaxed evening of pizza, drinks and good company as we kick off our wedding weekend.</p>
+          <p class="event-note">Food and drinks will be for each guest’s own account.</p>
+          <div id="friday-list"></div>
+        </div>
+
+        <div class="event-block">
+          <h4 class="event-name">The Wedding</h4>
+          <span class="event-date">Saturday, 2 October 2027</span>
+          <p class="event-copy">We would love for you to join us as we celebrate our marriage.</p>
+          <div id="guest-list"></div>
+        </div>
+
+        <fieldset id="meal-section" hidden>
+          <legend>Dietary selections</legend>
+          <div class="brasserie">
+            <div class="b-head"><span class="b-for">Natalie &amp; Lukas</span><span class="b-name">The Wedding Menu</span></div>
+            <div class="b-course" data-course="starter"><h4 class="b-course-title">Starters</h4><p class="b-pick-hint"></p><div class="b-dishes"></div></div>
+            <div class="b-divider"></div>
+            <div class="b-course" data-course="main"><h4 class="b-course-title">The Main Course</h4><p class="b-pick-hint"></p><div class="b-dishes"></div></div>
+            <div class="b-divider"></div>
+            <div class="b-course"><h4 class="b-course-title">Dessert</h4><div class="b-dish b-static"><span class="b-title">Ice Cream Station and Croquembouche</span><span class="b-desc">Ice cream cones served throughout the evening.</span></div></div>
+            <div class="b-divider"></div>
+            <div class="b-course"><h4 class="b-course-title">Late night snacks</h4><div class="b-dish b-static"><span class="b-title">Mini Beef Boerie Rolls</span><span class="b-desc">Traditional mini beef boerewors rolls topped with a truffled tomato relish.</span></div><div class="b-dish b-static"><span class="b-title">Traditional Braaibroodjies</span><span class="b-desc">Toasted South African braaibroodjies filled with cheddar, tomato, red onion and chutney.</span></div></div>
+            <div class="b-send"><button class="btn" type="submit">Send my RSVP &amp; menu selection</button><p class="b-send-note">This sends your whole RSVP, so please check your details below are filled in.</p></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="reach">
+          <legend>How to reach you</legend>
+          <div class="fields">
+            <label class="wide">Email address<input type="email" name="email" autocomplete="email" required></label>
+            <label class="wide">Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+            <label class="wide">A note for us (optional)<textarea name="message" maxlength="2000" placeholder="Accessibility needs, or a message for us"></textarea></label>
+          </div>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        </fieldset>
+
+        <p class="named-note">We would love to celebrate this special occasion with our nearest and dearest. We kindly ask that attendance be limited to the guests named on your invitation. Thank you for understanding.</p>
+
+        <div class="form-foot"><button class="btn" type="submit" id="submit-btn">Send our RSVP</button></div>
+        <div class="status" id="status" role="status" hidden></div>
+      </form>
+      </div>
+    </div>
+  </section>
 
   <!-- Stay -->
   <section class="block" id="stay">
@@ -564,88 +646,6 @@ footer{font-family:var(--sans)}
         <a class="place-link" href="https://www.inverdoorn.com" target="_blank" rel="noopener">Inverdoorn Game Reserve <span>↗</span></a>
         <a class="place-link" href="https://gondwanagr.co.za" target="_blank" rel="noopener">Gondwana Game Reserve <span>↗</span></a>
         <div class="place-link place-static"><span class="pl-name">Kruger area<small>Fly from Cape Town International to Hoedspruit or Kruger Airport</small></span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RSVP -->
-  <section class="block" id="rsvp">
-    <div class="sketch-rail sketch-right sketch-church"><img class="sketch" src="images/sketches/church-wedding.jpg" alt="Pencil sketch of Natalie and Lukas walking out of a white church after their wedding" decoding="async"></div>
-    <div class="wrap">
-      <h2>RSVP</h2>
-      <p>RSVP deadline to follow.</p>
-
-      <div class="rsvp-card">
-        <div class="rsvp-head">
-          <span class="rsvp-names">Natalie &amp; Lukas</span>
-          <span class="rsvp-date">2 October 2027 · Franschhoek</span>
-        </div>
-
-        <div id="rsvp-find">
-          <h3 class="rsvp-title">Kindly RSVP</h3>
-          <p class="rsvp-lead">Please enter your invitation code or full name to find your invitation.</p>
-          <form id="find-form" novalidate>
-            <label class="sr-only" for="find-q">Full name or invitation code</label>
-            <input id="find-q" name="q" placeholder="Full name or invitation code" autocomplete="name" maxlength="120">
-            <button class="btn btn-wide" type="submit" id="find-btn">Find my invitation</button>
-          </form>
-          <p class="find-status" id="find-status" role="status" hidden></p>
-          <p class="rsvp-demo" id="rsvp-demo" hidden>Preview only: press the button to see how a couple’s invitation looks.</p>
-        </div>
-
-      <form id="rsvp-form" novalidate hidden>
-        <div class="weekend-head">
-          <h3 class="weekend-title">A Weekend of Celebration</h3>
-          <span class="weekend-sub">Natalie &amp; Lukas · October 2027</span>
-          <p class="invite-for">For <span id="invite-names"></span> · <button type="button" class="not-you" id="not-you">Not you?</button></p>
-          <p class="already" id="already" hidden>You’ve already replied. You can update your answers below.</p>
-        </div>
-
-        <div class="event-block" id="night-before" hidden>
-          <h4 class="event-name">The Night Before</h4>
-          <span class="event-date">Friday, 1 October 2027</span>
-          <p class="event-copy">Join us for a relaxed evening of pizza, drinks and good company as we kick off our wedding weekend.</p>
-          <p class="event-note">Food and drinks will be for each guest’s own account.</p>
-          <div id="friday-list"></div>
-        </div>
-
-        <div class="event-block">
-          <h4 class="event-name">The Wedding</h4>
-          <span class="event-date">Saturday, 2 October 2027</span>
-          <p class="event-copy">We would love for you to join us as we celebrate our marriage.</p>
-          <div id="guest-list"></div>
-        </div>
-
-        <fieldset id="meal-section" hidden>
-          <legend>Dietary selections</legend>
-          <div class="brasserie">
-            <div class="b-head"><span class="b-for">Natalie &amp; Lukas</span><span class="b-name">The Wedding Menu</span></div>
-            <div class="b-course" data-course="starter"><h4 class="b-course-title">Starters</h4><p class="b-pick-hint"></p><div class="b-dishes"></div></div>
-            <div class="b-divider"></div>
-            <div class="b-course" data-course="main"><h4 class="b-course-title">The Main Course</h4><p class="b-pick-hint"></p><div class="b-dishes"></div></div>
-            <div class="b-divider"></div>
-            <div class="b-course"><h4 class="b-course-title">Dessert</h4><div class="b-dish b-static"><span class="b-title">Ice Cream Station and Croquembouche</span><span class="b-desc">Ice cream cones served throughout the evening.</span></div></div>
-            <div class="b-divider"></div>
-            <div class="b-course"><h4 class="b-course-title">Late night snacks</h4><div class="b-dish b-static"><span class="b-title">Mini Beef Boerie Rolls</span><span class="b-desc">Traditional mini beef boerewors rolls topped with a truffled tomato relish.</span></div><div class="b-dish b-static"><span class="b-title">Traditional Braaibroodjies</span><span class="b-desc">Toasted South African braaibroodjies filled with cheddar, tomato, red onion and chutney.</span></div></div>
-            <div class="b-send"><button class="btn" type="submit">Send my RSVP &amp; menu selection</button><p class="b-send-note">This sends your whole RSVP, so please check your details below are filled in.</p></div>
-          </div>
-        </fieldset>
-
-        <fieldset class="reach">
-          <legend>How to reach you</legend>
-          <div class="fields">
-            <label class="wide">Email address<input type="email" name="email" autocomplete="email" required></label>
-            <label class="wide">Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
-            <label class="wide">A note for us (optional)<textarea name="message" maxlength="2000" placeholder="Accessibility needs, or a message for us"></textarea></label>
-          </div>
-          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-        </fieldset>
-
-        <p class="named-note">We would love to celebrate this special occasion with our nearest and dearest. We kindly ask that attendance be limited to the guests named on your invitation. Thank you for understanding.</p>
-
-        <div class="form-foot"><button class="btn" type="submit" id="submit-btn">Send our RSVP</button></div>
-        <div class="status" id="status" role="status" hidden></div>
-      </form>
       </div>
     </div>
   </section>
