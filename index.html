@@ -371,11 +371,39 @@ footer{font-family:var(--sans)}
 .places-sub{margin:10px 0 16px}
 .inline-sketch-wrap{text-align:center;margin:48px 0 0}
 .inline-sketch-wrap .inline-sketch{position:static;display:inline-block;width:min(260px,70vw);height:auto;mix-blend-mode:multiply;transform:none;opacity:1}
+
+/* Tabbed layout (tabs.html): one page per tab instead of one long scroll */
+.tabbar{display:none}
+html.tabs{scroll-padding-top:70px}
+html.tabs .menu-btn,html.tabs .scroll-cue{display:none}
+html.tabs .tabbar{display:flex;position:sticky;top:0;z-index:25;justify-content:center;gap:2px;overflow-x:auto;scrollbar-width:none;
+  padding:0 14px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html.tabs .tabbar::-webkit-scrollbar{display:none}
+.tabbar a{flex:0 0 auto;padding:17px 15px 14px;font:400 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  text-decoration:none;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tabbar a:hover{color:var(--ink)}
+.tabbar a.active{color:var(--ink);border-bottom-color:var(--green)}
+.tabbar a.tab-rsvp{color:var(--green);font-weight:500}
+.tabbar a.tab-rsvp.active{color:var(--ink)}
+html.tabs .page-hidden{display:none!important}
+html.tabs section.block{min-height:72vh;padding-top:64px}
+html.tabs .hero .intro{padding-top:40px}
+html.tabs .sketch{top:90px}
+@media (max-width:760px){html.tabs .tabbar{justify-content:flex-start}.tabbar a{padding:16px 12px 13px;font-size:12px}}
 </style>
 </head>
 <body>
 
 <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>MENU</button>
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a href="#top">Home</a>
+  <a href="#rsvp" class="tab-rsvp">RSVP</a>
+  <a href="#stay">Where to stay</a>
+  <a href="#travel">Getting here</a>
+  <a href="#guide">Guest guide</a>
+  <a href="#places">Places to see</a>
+  <a href="#safari">Safari</a>
+</nav>
 <nav class="menu" id="menu" aria-label="Site menu">
   <button class="close" id="menu-close" aria-label="Close menu">×</button>
   <a href="#top">Home</a>
@@ -688,6 +716,7 @@ footer{font-family:var(--sans)}
 /* ===================== SETTINGS =====================
    RSVP_ENDPOINT: paste your Google Apps Script web-app URL here
    (see rsvp-google-apps-script.gs). Leave empty for preview mode. */
+const TABS = document.documentElement.classList.contains("tabs");
 const RSVP_ENDPOINT = "";
 // Wedding menu: set to true to show the menu and starter/main choices in the RSVP form
 const SHOW_MENU = false;
@@ -725,9 +754,33 @@ document.querySelectorAll('[data-cal]').forEach(a=>{
 // Floating RSVP bar after the intro scrolls away
 const bar=document.getElementById('floatbar'),intro=document.querySelector('.hero'),rsvp=document.getElementById('rsvp');
 let introGone=false,rsvpVisible=false;
-function upd(){bar.classList.toggle('show',introGone&&!rsvpVisible)}
+function upd(){if(TABS)return;bar.classList.toggle('show',introGone&&!rsvpVisible)}
 new IntersectionObserver(([e])=>{introGone=!e.isIntersecting&&e.boundingClientRect.top<0;upd()}).observe(intro);
 new IntersectionObserver(([e])=>{rsvpVisible=e.isIntersecting;upd()}).observe(rsvp);
+
+// Tabbed layout: show one section at a time, driven by the address (#rsvp, #stay ...)
+if(TABS){
+  const PAGES=['top','rsvp','stay','travel','guide','places','safari'];
+  const tabs=[...document.querySelectorAll('#tabbar a')];
+  const showPage=(id,scroll)=>{
+    if(!PAGES.includes(id))id='top';
+    PAGES.forEach(p=>document.getElementById(p).classList.toggle('page-hidden',p!==id));
+    tabs.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+      if(on)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(_){}});
+    bar.classList.toggle('show',id!=='rsvp'&&id!=='top');
+    if(scroll!==false)window.scrollTo({top:0,behavior:'instant'});
+  };
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const id=a.getAttribute('href').slice(1);if(!PAGES.includes(id))return;
+    e.preventDefault();
+    if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+    showPage(id);
+  });
+  window.addEventListener('popstate',()=>showPage(location.hash.slice(1)));
+  window.showPage=showPage;
+  showPage(location.hash.slice(1));
+}
 
 // RSVP guests
 const list=document.getElementById('guest-list');let gid=0;
@@ -834,7 +887,7 @@ findForm.onsubmit=async e=>{
   let code='';try{code=new URLSearchParams(location.search).get('invite')||''}catch(_){}
   if(!code)return;
   document.getElementById('find-q').value=code;
-  try{const res=await lookup(code);if(res&&res.found&&res.guests&&res.guests.length){openInvitation(res);setTimeout(()=>{try{document.getElementById('rsvp').scrollIntoView()}catch(_){}} ,300)}
+  try{const res=await lookup(code);if(res&&res.found&&res.guests&&res.guests.length){if(TABS&&window.showPage){history.replaceState(null,'',location.search+'#rsvp');showPage('rsvp')}openInvitation(res);setTimeout(()=>{try{document.getElementById('rsvp').scrollIntoView()}catch(_){}} ,300)}
       else findMsg('We couldn’t open your personal link. Please type your full name or invitation code instead.')}
   catch(_){findMsg('We couldn’t open your personal link. Please type your full name or invitation code instead.')}
 })();

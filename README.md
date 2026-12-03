@@ -32,6 +32,12 @@ so nobody can browse the list. Guests can come back with the same link and updat
 everyone's dietary requirements; the invitations that still have to reply; and the Friday attendees.
 Every RSVP is also emailed to lmbester@yahoo.com. To export, use Guest list → File → Download → CSV.
 
+## Two layouts
+- `index.html`: one long scrolling page with a MENU button.
+- `tabs.html`: the same content split into tabs across the top (Home, RSVP, Where to stay, ...).
+  Both are generated from the same code; `tabs.html` only adds `class="tabs"` to the `<html>` tag.
+  To make the tabbed version the main site, rename `tabs.html` to `index.html`.
+
 ## 2. Put it on your domain (free options)
 - **Netlify:** go to app.netlify.com/drop and drag this folder in. Then open Domain settings → Add custom domain and follow the DNS steps.
 - **Cloudflare Pages:** Workers & Pages → Create → Pages → Upload assets. Then go to Custom domains.
