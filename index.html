@@ -669,7 +669,7 @@ footer{font-family:var(--sans)}
       <label><input type="radio" value="yes"> Joyfully accepts</label>
       <label><input type="radio" value="no"> Regretfully declines</label>
     </div>
-    <label class="dietary" hidden>Dietary requirements or allergies<textarea name="dietary" maxlength="1000" placeholder="Please let us know, or leave blank if none"></textarea></label>
+    <label class="dietary">Food preferences or allergies<textarea name="dietary" maxlength="1000" placeholder="e.g. vegetarian, no shellfish, nut allergy. Leave blank if none"></textarea></label>
     <button type="button" class="remove" hidden>Remove</button>
   </fieldset>
 </template>
@@ -779,8 +779,7 @@ function addGuest(first,last,prev){
   const id=String(gid++);f.dataset.gid=id;
   const diet=f.querySelector('.dietary'),ta=diet.querySelector('textarea');ta.value=prev.dietary||'';
   f.querySelectorAll('.att input').forEach(r=>{r.name='att'+id;r.checked=r.value===prev.attending;
-    r.onchange=()=>{diet.hidden=!(r.checked&&r.value==='yes');renderMeals()}});
-  diet.hidden=prev.attending!=='yes';
+    r.onchange=renderMeals});
   list.append(frag);renumber();renderMeals();
   // The Night Before: one answer per named guest
   const fr=document.getElementById('friday-template').content.cloneNode(true).querySelector('.fri-guest');
