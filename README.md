@@ -34,7 +34,7 @@ Every RSVP is also emailed to lmbester@yahoo.com. To export, use Guest list → 
 
 ## Two layouts
 - `index.html`: one long scrolling page with a MENU button.
-- `tabs.html`: the same content split into tabs across the top (Home, RSVP, Where to stay, ...).
+- `tabs.html`: the same content in four tabs: Home & RSVP, Where to stay, Getting here, Guest guide (which also holds Places to see and Safari).
   Both are generated from the same code; `tabs.html` only adds `class="tabs"` to the `<html>` tag.
   To make the tabbed version the main site, rename `tabs.html` to `index.html`.
 

@@ -375,7 +375,7 @@ footer{font-family:var(--sans)}
 /* Tabbed layout (tabs.html): one page per tab instead of one long scroll */
 .tabbar{display:none}
 html.tabs{scroll-padding-top:70px}
-html.tabs .menu-btn,html.tabs .scroll-cue{display:none}
+html.tabs .menu-btn{display:none}
 html.tabs .tabbar{display:flex;position:sticky;top:0;z-index:25;justify-content:center;gap:2px;overflow-x:auto;scrollbar-width:none;
   padding:0 14px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 html.tabs .tabbar::-webkit-scrollbar{display:none}
@@ -386,23 +386,22 @@ html.tabs .tabbar::-webkit-scrollbar{display:none}
 .tabbar a.tab-rsvp{color:var(--green);font-weight:500}
 .tabbar a.tab-rsvp.active{color:var(--ink)}
 html.tabs .page-hidden{display:none!important}
-html.tabs section.block{min-height:72vh;padding-top:64px}
+html.tabs section.block{padding-top:64px}
+html.tabs #stay,html.tabs #travel{min-height:72vh}
 html.tabs .hero .intro{padding-top:40px}
 html.tabs .sketch{top:90px}
-@media (max-width:760px){html.tabs .tabbar{justify-content:flex-start}.tabbar a{padding:16px 12px 13px;font-size:12px}}
+@media (max-width:760px){html.tabs .tabbar{justify-content:space-between;gap:0;padding:0 6px}.tabbar a{padding:16px 6px 13px;font-size:11px;letter-spacing:.06em}}
+@media (max-width:350px){html.tabs .tabbar{justify-content:flex-start}}
 </style>
 </head>
 <body>
 
 <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>MENU</button>
 <nav class="tabbar" id="tabbar" aria-label="Sections">
-  <a href="#top">Home</a>
-  <a href="#rsvp" class="tab-rsvp">RSVP</a>
+  <a href="#top">Home &amp; RSVP</a>
   <a href="#stay">Where to stay</a>
   <a href="#travel">Getting here</a>
   <a href="#guide">Guest guide</a>
-  <a href="#places">Places to see</a>
-  <a href="#safari">Safari</a>
 </nav>
 <nav class="menu" id="menu" aria-label="Site menu">
   <button class="close" id="menu-close" aria-label="Close menu">×</button>
@@ -754,25 +753,31 @@ document.querySelectorAll('[data-cal]').forEach(a=>{
 // Floating RSVP bar after the intro scrolls away
 const bar=document.getElementById('floatbar'),intro=document.querySelector('.hero'),rsvp=document.getElementById('rsvp');
 let introGone=false,rsvpVisible=false;
-function upd(){if(TABS)return;bar.classList.toggle('show',introGone&&!rsvpVisible)}
+function upd(){if(TABS&&TAB_PAGE!=='top')return;bar.classList.toggle('show',introGone&&!rsvpVisible)}
 new IntersectionObserver(([e])=>{introGone=!e.isIntersecting&&e.boundingClientRect.top<0;upd()}).observe(intro);
 new IntersectionObserver(([e])=>{rsvpVisible=e.isIntersecting;upd()}).observe(rsvp);
 
-// Tabbed layout: show one section at a time, driven by the address (#rsvp, #stay ...)
+// Tabbed layout: four tabs. Home also holds the RSVP; Guest guide also holds Places to see and Safari.
+let TAB_PAGE='top';
 if(TABS){
-  const PAGES=['top','rsvp','stay','travel','guide','places','safari'];
+  const GROUPS={top:['top','rsvp'],stay:['stay'],travel:['travel'],guide:['guide','places','safari']};
+  const ALL=Object.values(GROUPS).flat();
+  const pageOf=id=>Object.keys(GROUPS).find(k=>GROUPS[k].includes(id))||'top';
   const tabs=[...document.querySelectorAll('#tabbar a')];
   const showPage=(id,scroll)=>{
-    if(!PAGES.includes(id))id='top';
-    PAGES.forEach(p=>document.getElementById(p).classList.toggle('page-hidden',p!==id));
-    tabs.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+    if(!ALL.includes(id))id='top';
+    const page=pageOf(id);TAB_PAGE=page;
+    ALL.forEach(x=>document.getElementById(x).classList.toggle('page-hidden',!GROUPS[page].includes(x)));
+    tabs.forEach(a=>{const on=a.getAttribute('href')==='#'+page;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
       if(on)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(_){}});
-    bar.classList.toggle('show',id!=='rsvp'&&id!=='top');
-    if(scroll!==false)window.scrollTo({top:0,behavior:'instant'});
+    if(page==='top'){introGone=false;rsvpVisible=false;bar.classList.remove('show')}else bar.classList.add('show');
+    if(scroll===false)return;
+    if(id===page)window.scrollTo({top:0,behavior:'instant'});
+    else requestAnimationFrame(()=>{try{document.getElementById(id).scrollIntoView({block:'start',behavior:'instant'})}catch(_){}});
   };
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]');if(!a)return;
-    const id=a.getAttribute('href').slice(1);if(!PAGES.includes(id))return;
+    const id=a.getAttribute('href').slice(1);if(!ALL.includes(id))return;
     e.preventDefault();
     if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
     showPage(id);
