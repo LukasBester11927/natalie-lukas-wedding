@@ -462,7 +462,7 @@ html.tabs .sketch{top:90px}
           <form id="find-form" novalidate>
             <label class="sr-only" for="find-q">Full name or invitation code</label>
             <input id="find-q" name="q" placeholder="Full name or invitation code" autocomplete="name" maxlength="120">
-            <button class="btn btn-wide" type="submit" id="find-btn">Find my invitation</button>
+            <button class="btn btn-wide" type="button" id="find-btn">Find my invitation</button>
           </form>
           <p class="find-status" id="find-status" role="status" hidden></p>
           <p class="rsvp-demo" id="rsvp-demo" hidden>Preview only: press the button to see how a couple’s invitation looks.</p>
@@ -502,7 +502,7 @@ html.tabs .sketch{top:90px}
             <div class="b-course"><h4 class="b-course-title">Dessert</h4><div class="b-dish b-static"><span class="b-title">Ice Cream Station and Croquembouche</span><span class="b-desc">Ice cream cones served throughout the evening.</span></div></div>
             <div class="b-divider"></div>
             <div class="b-course"><h4 class="b-course-title">Late night snacks</h4><div class="b-dish b-static"><span class="b-title">Mini Beef Boerie Rolls</span><span class="b-desc">Traditional mini beef boerewors rolls topped with a truffled tomato relish.</span></div><div class="b-dish b-static"><span class="b-title">Traditional Braaibroodjies</span><span class="b-desc">Toasted South African braaibroodjies filled with cheddar, tomato, red onion and chutney.</span></div></div>
-            <div class="b-send"><button class="btn" type="submit">Send my RSVP &amp; menu selection</button><p class="b-send-note">This sends your whole RSVP, so please check your details below are filled in.</p></div>
+            <div class="b-send"><button class="btn send-rsvp" type="button">Send my RSVP &amp; menu selection</button><p class="b-send-note">This sends your whole RSVP, so please check your details below are filled in.</p></div>
           </div>
         </fieldset>
 
@@ -518,7 +518,7 @@ html.tabs .sketch{top:90px}
 
         <p class="named-note">We would love to celebrate this special occasion with our nearest and dearest. We kindly ask that attendance be limited to the guests named on your invitation. Thank you for understanding.</p>
 
-        <div class="form-foot"><button class="btn" type="submit" id="submit-btn">Send our RSVP</button></div>
+        <div class="form-foot"><button class="btn send-rsvp" type="button" id="submit-btn">Send our RSVP</button></div>
         <div class="status" id="status" role="status" hidden></div>
       </form>
       </div>
@@ -917,15 +917,21 @@ form.onsubmit=async e=>{
   const payload={submittedAt:new Date().toISOString(),code:inviteCode,guests,email:form.email.value.trim(),phone:form.phone.value.trim(),message:form.message.value.trim()};
   const yes=guests.filter(g=>g.attending==='yes').length;
   if(!RSVP_ENDPOINT){return show(`Preview only: ${yes} attending, ${guests.length-yes} declining. Nothing was sent, because the RSVP endpoint isn’t connected yet.`)}
-  form.querySelectorAll('button[type=submit]').forEach(b=>{b.disabled=true});btn.textContent='Sending…';
+  form.querySelectorAll('.send-rsvp').forEach(b=>{b.disabled=true});btn.textContent='Sending…';
   try{
     await fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
     form.querySelectorAll('.event-block,fieldset,.form-foot,.named-note').forEach(el=>el.hidden=true);
     show(yes?'Thank you! We can’t wait to celebrate with you.':'Thank you for letting us know. You’ll be missed!');
   }catch(err){
     show('Something went wrong sending your RSVP. Please try again, or contact us directly.',true);
-  }finally{form.querySelectorAll('button[type=submit]').forEach(b=>{b.disabled=false});btn.textContent='Send our RSVP'}
+  }finally{form.querySelectorAll('.send-rsvp').forEach(b=>{b.disabled=false});btn.textContent='Send our RSVP'}
 };
+// Buttons call the handlers directly: some previews (artifact/WhatsApp viewers) block form submission.
+document.getElementById('find-btn').addEventListener('click',e=>findForm.onsubmit(e));
+document.getElementById('find-q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findForm.onsubmit(e)}});
+form.querySelectorAll('.send-rsvp').forEach(b=>b.addEventListener('click',e=>form.onsubmit(e)));
+form.querySelectorAll('input:not([type=radio]):not([type=hidden])').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();form.onsubmit(e)}}));
+
 </script>
 </body>
 </html>
