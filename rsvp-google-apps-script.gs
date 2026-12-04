@@ -1,205 +1,218 @@
-/**
- * Natalie & Lukas: wedding RSVP backend (Google Apps Script)
- * ------------------------------------------------------------
- * Your Google Sheet is the private database. You control who is invited; guests can only
- * say whether the people named on their invitation are attending. These rules are enforced
- * here on the server, not just hidden on the website.
- *
- * SETUP (about 10 minutes)
- * 1. Create a new Google Sheet, e.g. "Wedding RSVPs".
- * 2. Extensions → Apps Script. Delete the sample code and paste this whole file. Save.
- * 3. In the toolbar choose the function "setupSheet" and press Run (approve the permissions).
- *    This creates three tabs: "Dashboard", "Guest list" and "RSVP log".
- * 4. Fill in the Guest list, one row per person:
- *      Invitation     e.g. "Sarah & Michael" or "The Smith Family" (everyone on the same invitation shares this)
- *      Friday drinks  "Yes" if this invitation is invited to The Night Before, otherwise leave blank
- *      First name, Surname
- *    Leave "Invitation code" empty. Put your website address in Dashboard cell B2, then run the
- *    function "generateCodes". Every invitation gets a private code, and the "Personal RSVP link"
- *    column fills in, ready to send by WhatsApp or email.
- * 5. Deploy → New deployment → type "Web app". Execute as: Me. Who has access: Anyone.
- *    Copy the Web app URL (it ends in /exec) and paste it into RSVP_ENDPOINT in index.html.
- * 6. Whenever you change this script: Deploy → Manage deployments → Edit → Version: New version.
- *
- * You only edit Invitation, Invitation code, Friday drinks, First name and Surname yourself.
- * The green columns are filled in by guests' RSVPs.
- */
+/** Bind this script to the five-tab wedding tracker, then run setup once. */
+const YES_NO = ['yes', 'no'];
+const COL = {
+  id: 0, first: 1, last: 2, group: 3, approved: 4, attendance: 8,
+  starter: 9, main: 10, allergies: 11, dietary: 12, fridayInvite: 13,
+  friday: 14, shuttle: 15, firstReply: 16, lastReply: 17, replyEmail: 18,
+  phone: 19, message: 20,
+};
 
-const NOTIFY_EMAIL = 'lmbester@yahoo.com';   // every RSVP is emailed here ('' to switch off)
-const ALLOW_NAME_LOOKUP = true;              // false = guests can only use their code or personal link
-const GUESTS = 'Guest list';
-const DASH = 'Dashboard';
-const LOG = 'RSVP log';
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Wedding RSVP')
+    .addItem('Sync invitations', 'syncInvitations').addToUi();
+}
 
-// Guest list columns (1-based)
-const C = { invitation: 1, code: 2, friday: 3, first: 4, last: 5, attending: 6, fridayAttending: 7,
-            dietary: 8, email: 9, phone: 10, message: 11, responded: 12, link: 13 };
-const HEADERS = ['Invitation', 'Invitation code', 'Friday drinks', 'First name', 'Surname',
-                 'Attending', 'Friday drinks attending', 'Dietary requirements', 'Email', 'Phone',
-                 'Message', 'Responded', 'Personal RSVP link'];
-
-/* ----------------------------- one-off setup ----------------------------- */
-
-function setupSheet() {
+function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const g = ss.getSheetByName(GUESTS) || ss.insertSheet(GUESTS);
-  if (g.getLastRow() === 0) {
-    g.appendRow(HEADERS);
-    g.getRange(2, 1, 4, 5).setValues([
-      ['James', '', '', 'James', 'Example'],
-      ['Sarah & Michael', '', 'Yes', 'Sarah', 'Example'],
-      ['Sarah & Michael', '', 'Yes', 'Michael', 'Example'],
-      ['The Smith Family', '', '', 'Emma', 'Smith'],
-    ]);
+  if (!['Guests', 'Invitations', 'Menu totals', 'Friday evening', 'Dashboard'].every(name => ss.getSheetByName(name))) {
+    throw new Error('Open the five-tab wedding tracker and bind this script there.');
   }
-  g.setFrozenRows(1);
-  g.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
-  g.getRange(1, C.attending, 1, HEADERS.length - C.attending + 1).setBackground('#eef2ec');
-  g.getRange(2, C.link).setFormula(
-    `=ARRAYFORMULA(IF(B2:B="","",${DASH}!$B$2&"?invite="&B2:B&"#rsvp"))`);
-
-  const log = ss.getSheetByName(LOG) || ss.insertSheet(LOG);
-  if (log.getLastRow() === 0) {
-    log.appendRow(['Received', 'Invitation code', 'Guest', 'Attending', 'Friday drinks', 'Dietary',
-                   'Email', 'Phone', 'Message']);
-    log.setFrozenRows(1);
-  }
-
-  const d = ss.getSheetByName(DASH) || ss.insertSheet(DASH, 0);
-  d.clear();
-  const G = `'${GUESTS}'!`;
-  d.getRange('A1').setValue('Wedding dashboard').setFontWeight('bold');
-  d.getRange('A2').setValue('Website address (used for personal links)');
-  d.getRange('B2').setValue('https://your-wedding-domain.com/');
-  d.getRange('A3').setValue('Export: open the "Guest list" tab → File → Download → CSV (for your planner, caterer and seating).')
-    .setFontStyle('italic');
-  const stats = [
-    ['Total invited guests', `=COUNTA(${G}D2:D)`],
-    ['Invitations', `=COUNTUNIQUE(${G}A2:A)`],
-    ['Confirmed attending', `=COUNTIF(${G}F2:F,"Yes")`],
-    ['Declined', `=COUNTIF(${G}F2:F,"No")`],
-    ['Outstanding RSVPs (guests)', `=B5-B7-B8`],
-    ['Invited to Friday drinks (guests)', `=COUNTIF(${G}C2:C,"Yes")`],
-    ['Attending Friday drinks', `=COUNTIF(${G}G2:G,"Yes")`],
-  ];
-  d.getRange(5, 1, stats.length, 2).setValues(stats);
-  d.getRange('A14').setValue('Dietary requirements').setFontWeight('bold');
-  d.getRange('A15').setFormula(`=IFERROR(FILTER({${G}D2:D&" "&${G}E2:E,${G}H2:H},${G}H2:H<>"",${G}F2:F="Yes"),"None yet")`);
-  d.getRange('D14').setValue('Invitations still to reply').setFontWeight('bold');
-  d.getRange('D15').setFormula(`=IFERROR(UNIQUE(FILTER(${G}A2:A,${G}D2:D<>"",${G}F2:F="")),"Everyone has replied")`);
-  d.getRange('F14').setValue('Attending Friday drinks').setFontWeight('bold');
-  d.getRange('F15').setFormula(`=IFERROR(FILTER(${G}D2:D&" "&${G}E2:E,${G}G2:G="Yes"),"None yet")`);
-  d.autoResizeColumns(1, 6);
+  PropertiesService.getScriptProperties().setProperty('TRACKER_ID', ss.getId());
+  syncInvitations();
+  onOpen();
 }
 
-/** Gives every invitation without a code a private, hard-to-guess code. Safe to run again. */
-function generateCodes() {
-  const g = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(GUESTS);
-  const last = g.getLastRow(); if (last < 2) return;
-  const vals = g.getRange(2, 1, last - 1, 2).getValues();
-  const byInvite = {};
-  vals.forEach(r => { if (r[0] && r[1]) byInvite[r[0]] = r[1]; });
-  const used = new Set(Object.values(byInvite));
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I, to avoid typos
-  const make = () => {
-    let c;
-    do { c = 'NL-' + Array.from({ length: 6 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join(''); }
-    while (used.has(c));
-    used.add(c); return c;
-  };
-  vals.forEach(r => { if (r[0] && !r[1]) { byInvite[r[0]] = byInvite[r[0]] || make(); r[1] = byInvite[r[0]]; } });
-  g.getRange(2, 1, vals.length, 2).setValues(vals);
+function tracker_() {
+  return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('TRACKER_ID'));
 }
 
-/* ------------------------------- helpers -------------------------------- */
-
-function norm_(v) {
-  return String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-}
-function json_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-}
-function guestRows_() {
-  const g = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(GUESTS);
-  const last = g.getLastRow();
-  if (last < 2) return { g, rows: [] };
-  const vals = g.getRange(2, 1, last - 1, HEADERS.length).getValues();
-  const rows = vals.map((r, i) => ({
-    row: i + 2, invitation: String(r[0]).trim(), code: String(r[1]).trim(),
-    fridayInvited: norm_(r[2]) === 'yes', first: String(r[3]).trim(), last: String(r[4]).trim(),
-    attending: r[5], fridayAttending: r[6], dietary: r[7],
-  })).filter(r => r.code && r.first);
-  return { g, rows };
-}
-const clean_ = (v, n) => String(v || '').slice(0, n || 1000).replace(/^[=+\-@]/, "'$&");
-const yn_ = v => (v === 'Yes' ? 'yes' : v === 'No' ? 'no' : '');
-
-/* --------------------- GET: find an invitation (lookup) -------------------- */
-
-function doGet(e) {
-  const p = (e && e.parameter) || {};
-  if (p.action !== 'lookup') return json_({ found: false });
-  const q = norm_(p.q);
-  if (q.length < 3) return json_({ found: false });
-  const { rows } = guestRows_();
-  // Exact matches only, so nobody can browse the guest list.
-  const hit = rows.find(r => norm_(r.code) === q) ||
-              (ALLOW_NAME_LOOKUP ? rows.find(r => norm_(r.first + ' ' + r.last) === q) : null);
-  if (!hit) return json_({ found: false });
-  const party = rows.filter(r => r.code === hit.code);
-  return json_({
-    found: true,
-    code: hit.code,
-    invitation: hit.invitation,
-    fridayInvited: party.some(r => r.fridayInvited),
-    guests: party.map(r => ({
-      firstName: r.first, surname: r.last,
-      attending: yn_(r.attending), friday: yn_(r.fridayAttending), dietary: String(r.dietary || ''),
-    })),
-  });
-}
-
-/* ------------------------- POST: save an RSVP ---------------------------- */
-
-function doPost(e) {
+function withLock_(action) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const data = JSON.parse(e.postData.contents);
-    const { g, rows } = guestRows_();
-    const party = rows.filter(r => r.code === String(data.code || '').trim());
-    if (!party.length) return json_({ ok: false, error: 'unknown invitation' });
-
-    const fridayInvited = party.some(r => r.fridayInvited);
-    const now = new Date();
-    const log = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LOG);
-    const lines = [];
-
-    // Only people named on this invitation are accepted. Anyone else in the request is ignored,
-    // so nobody can add a plus-one, change a name or increase the number of guests.
-    (data.guests || []).forEach(sub => {
-      const r = party.find(x => norm_(x.first) === norm_(sub.firstName) && norm_(x.last) === norm_(sub.surname));
-      if (!r) return;
-      const att = sub.attending === 'yes' ? 'Yes' : sub.attending === 'no' ? 'No' : '';
-      if (!att) return;
-      const fri = fridayInvited ? (sub.friday === 'yes' ? 'Yes' : sub.friday === 'no' ? 'No' : '') : '';
-      const diet = att === 'Yes' || fri === 'Yes' ? clean_(sub.dietary, 1000) : '';
-      g.getRange(r.row, C.attending, 1, 7).setValues([[att, fri, diet, clean_(data.email, 200),
-        clean_(data.phone, 50), clean_(data.message, 2000), now]]);
-      if (log) log.appendRow([now, r.code, r.first + ' ' + r.last, att, fri, diet,
-        clean_(data.email, 200), clean_(data.phone, 50), clean_(data.message, 2000)]);
-      lines.push(`• ${r.first} ${r.last}: wedding ${att === 'Yes' ? 'attending' : 'declining'}` +
-                 (fri ? ` · Friday: ${fri}` : '') + (diet ? ` · dietary: ${diet}` : ''));
-    });
-
-    if (NOTIFY_EMAIL && lines.length) {
-      MailApp.sendEmail(NOTIFY_EMAIL, `RSVP: ${party[0].invitation || party[0].code}`,
-        lines.join('\n') + `\n\nEmail: ${data.email || '–'}\nPhone: ${data.phone || '–'}\n` +
-        `Message: ${data.message || '–'}\nInvitation code: ${party[0].code}`);
-    }
-    return json_({ ok: true, saved: lines.length });
+    return action();
   } finally {
-    lock.releaseLock();
+    try {
+      SpreadsheetApp.flush();
+    } finally {
+      lock.releaseLock();
+    }
+  }
+}
+
+function rows_(sheet, width) {
+  const count = sheet.getLastRow() - 1;
+  return count > 0 ? sheet.getRange(2, 1, count, width).getValues() : [];
+}
+
+function approved_(r) {
+  return r[COL.approved] === 'Yes' && text_(r[COL.first]) && text_(r[COL.last]) && text_(r[COL.group]);
+}
+
+function text_(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function literal_(value, length) {
+  return text_(value).slice(0, length).replace(/^[=+\-@']/, "'$&");
+}
+
+function token_() {
+  return Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
+}
+
+function syncInvitations() {
+  withLock_(() => {
+    const ss = tracker_();
+    const guests = ss.getSheetByName('Guests');
+    const invites = ss.getSheetByName('Invitations');
+    const website = ss.getSheetByName('Dashboard').getRange('B2').getDisplayValue().trim();
+    if (!/^https:\/\/[^?#\s]+$/.test(website)) throw new Error('Dashboard B2 must contain an HTTPS website address.');
+    const groups = new Map();
+    const seenIds = new Set();
+    const guestRows = rows_(guests, COL.message + 1);
+    const ids = guestRows.map(r => {
+      let id = text_(r[COL.id]);
+      if (text_(r[COL.first]) && text_(r[COL.last]) && (!id || seenIds.has(id))) id = Utilities.getUuid();
+      if (id) seenIds.add(id);
+      if (approved_(r)) {
+        const group = text_(r[COL.group]);
+        const counts = groups.get(group) || [0, 0];
+        counts[0]++;
+        if (r[COL.firstReply]) counts[1]++;
+        groups.set(group, counts);
+      }
+      return [id];
+    });
+    const oldInvites = rows_(invites, 2);
+    const existing = new Map(oldInvites);
+    const values = [...groups].map(([group, counts]) => {
+      const old = existing.get(group);
+      const token = /^[a-f0-9]{64}$/.test(old) ? old : token_();
+      return [literal_(group, 500), token, website + '?invite=' + token + '#rsvp', ...counts];
+    });
+    if (ids.length) guests.getRange(2, 1, ids.length, 1).setValues(ids);
+    if (values.length > invites.getMaxRows() - 1) {
+      invites.insertRowsAfter(invites.getMaxRows(), values.length - invites.getMaxRows() + 1);
+    }
+    if (values.length) {
+      invites.getRange(2, 1, values.length, 5).setValues(values);
+      invites.getRange(2, 5, values.length, 1).setFormulas(values.map((_, i) => [
+        '=SUMPRODUCT(--(Guests!D$2:D=A' + (i + 2) + '),--(Guests!E$2:E="Yes"),--ISNUMBER(Guests!Q$2:Q))',
+      ]));
+    }
+    if (oldInvites.length > values.length) {
+      invites.getRange(values.length + 2, 1, oldInvites.length - values.length, 5).clearContent();
+    }
+  });
+}
+
+function party_(ss, token) {
+  if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) return [];
+  const hits = rows_(ss.getSheetByName('Invitations'), 2).filter(r => r[1] === token);
+  if (hits.length !== 1) return [];
+  const group = hits[0][0];
+  const party = rows_(ss.getSheetByName('Guests'), COL.message + 1)
+    .map((r, i) => ({ r, row: i + 2 }))
+    .filter(({ r }) => approved_(r) && text_(r[COL.group]) === group);
+  const ids = party.map(({ r }) => r[COL.id]);
+  if (ids.some(id => !id) || new Set(ids).size !== ids.length) return [];
+  return party;
+}
+
+function closed_(ss) {
+  const deadline = ss.getSheetByName('Dashboard').getRange('B3').getValue();
+  if (!deadline) return false;
+  const today = Utilities.formatDate(new Date(), 'Africa/Johannesburg', 'yyyy-MM-dd');
+  return !(deadline instanceof Date) ||
+    today > Utilities.formatDate(deadline, ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd');
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function attendance_(answer) {
+  return answer === 'yes' ? 'Attending' : 'Declined';
+}
+
+function reply_(value) {
+  return value === 'Attending' ? 'yes' : value === 'Declined' ? 'no' : '';
+}
+
+function doGet(e) {
+  try {
+    return withLock_(() => {
+      if (!e || e.parameter.action !== 'lookup') return json_({ found: false });
+      const ss = tracker_();
+      const party = party_(ss, e.parameter.q);
+      if (!party.length) return json_({ found: false });
+      return json_({
+        found: true,
+        closed: closed_(ss),
+        guests: party.map(({ r }) => ({
+          id: r[COL.id], firstName: r[COL.first], surname: r[COL.last],
+          attending: reply_(r[COL.attendance]), starter: r[COL.starter], main: r[COL.main],
+          allergies: r[COL.allergies], dietary: r[COL.dietary],
+          fridayInvited: r[COL.fridayInvite] === 'Yes', friday: reply_(r[COL.friday]),
+          shuttle: text_(r[COL.shuttle]).toLowerCase(),
+        })),
+      });
+    });
+  } catch (error) {
+    console.error(error);
+    return json_({ error: 'unavailable' });
+  }
+}
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    return withLock_(() => {
+      const ss = tracker_();
+      const party = party_(ss, data.code);
+      if (!party.length) return json_({ ok: false, error: 'invitation' });
+      if (closed_(ss)) return json_({ ok: false, error: 'closed' });
+      if (!Array.isArray(data.guests) || data.guests.length !== party.length ||
+          !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(text_(data.email)) || text_(data.email).length > 254) {
+        return json_({ ok: false, error: 'invalid' });
+      }
+      const answers = new Map(data.guests.map(guest => [guest.id, guest]));
+      const menu = rows_(ss.getSheetByName('Menu totals'), 2);
+      const starters = new Set(menu.filter(([course]) => course === 'Starter').map(([, dish]) => dish));
+      const mains = new Set(menu.filter(([course]) => course === 'Main').map(([, dish]) => dish));
+      const now = new Date();
+      const updates = [];
+      for (const { r, row } of party) {
+        const answer = answers.get(r[COL.id]);
+        const fridayInvited = r[COL.fridayInvite] === 'Yes';
+        if (!answer || !YES_NO.includes(answer.attending) ||
+            (fridayInvited ? !YES_NO.includes(answer.friday) : Boolean(answer.friday))) {
+          return json_({ ok: false, error: 'invalid' });
+        }
+        const attending = answer.attending === 'yes';
+        if (attending && (!starters.has(answer.starter) || !mains.has(answer.main) || !YES_NO.includes(answer.shuttle))) {
+          return json_({ ok: false, error: 'invalid' });
+        }
+        const eating = attending || answer.friday === 'yes';
+        updates.push({ row, wedding: [
+          attendance_(answer.attending), attending ? answer.starter : '', attending ? answer.main : '',
+          eating ? literal_(answer.allergies, 1000) : '', eating ? literal_(answer.dietary, 1000) : '',
+        ], reply: [
+          fridayInvited ? attendance_(answer.friday) : '',
+          attending ? (answer.shuttle === 'yes' ? 'Yes' : 'No') : '',
+          r[COL.firstReply] || now, now, literal_(data.email, 254), literal_(data.phone, 50), literal_(data.message, 2000),
+        ] });
+      }
+      const sheet = ss.getSheetByName('Guests');
+      for (const { row, wedding, reply } of updates) {
+        sheet.getRange(row, COL.attendance + 1, 1, wedding.length).setValues([wedding]);
+        sheet.getRange(row, COL.friday + 1, 1, reply.length).setValues([reply]);
+      }
+      return json_({ ok: true, saved: updates.length });
+    });
+  } catch (error) {
+    console.error(error);
+    return json_({ ok: false, error: 'unavailable' });
   }
 }

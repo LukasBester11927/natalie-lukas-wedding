@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Natalie &amp; Lukas · 2 October 2027</title>
@@ -458,10 +459,10 @@ html.tabs .sketch{top:90px}
 
         <div id="rsvp-find">
           <h3 class="rsvp-title">Kindly RSVP</h3>
-          <p class="rsvp-lead">Please enter your invitation code or full name to find your invitation.</p>
+          <p class="rsvp-lead">Open the private RSVP link we sent you, or enter its invitation code below.</p>
           <form id="find-form" novalidate>
-            <label class="sr-only" for="find-q">Full name or invitation code</label>
-            <input id="find-q" name="q" placeholder="Full name or invitation code" autocomplete="name" maxlength="120">
+            <label class="sr-only" for="find-q">Invitation code</label>
+            <input id="find-q" name="q" placeholder="Invitation code" autocomplete="off" maxlength="64">
             <button class="btn btn-wide" type="button" id="find-btn">Find my invitation</button>
           </form>
           <p class="find-status" id="find-status" role="status" hidden></p>
@@ -696,7 +697,11 @@ html.tabs .sketch{top:90px}
       <label><input type="radio" value="yes"> Joyfully accepts</label>
       <label><input type="radio" value="no"> Regretfully declines</label>
     </div>
-    <label class="dietary">Food preferences or allergies<textarea name="dietary" maxlength="1000" placeholder="e.g. vegetarian, no shellfish, nut allergy. Leave blank if none"></textarea></label>
+    <label class="dietary">Allergies<textarea name="allergies" maxlength="1000" placeholder="Leave blank if none"></textarea></label>
+    <label class="dietary">Dietary requirements<textarea name="dietary" maxlength="1000" placeholder="Leave blank if none"></textarea></label>
+    <label class="dietary shuttle" hidden>Will you need a wedding shuttle?
+      <select name="shuttle"><option value="">Please choose</option><option value="yes">Yes</option><option value="no">No</option></select>
+    </label>
     <button type="button" class="remove" hidden>Remove</button>
   </fieldset>
 </template>
@@ -718,7 +723,7 @@ html.tabs .sketch{top:90px}
 const TABS = document.documentElement.classList.contains("tabs");
 const RSVP_ENDPOINT = "";
 // Wedding menu: set to true to show the menu and starter/main choices in the RSVP form
-const SHOW_MENU = false;
+const SHOW_MENU = true;
 const WEDDING_START = new Date("2027-10-02T13:30:00+02:00"); // church ceremony
 const MAPS_URL = "https://www.google.com/maps/dir/?api=1&destination=Plaisir+Wine+Estate%2C+Franschhoek";
 /* ==================================================== */
@@ -834,12 +839,17 @@ function addGuest(first,last,prev){
   prev=prev||{};
   const frag=document.getElementById('guest-template').content.cloneNode(true),f=frag.querySelector('fieldset');
   f.querySelector('[name=firstName]').value=first||'';f.querySelector('[name=surname]').value=last||'';
-  const id=String(gid++);f.dataset.gid=id;
+  const id=String(gid++);f.dataset.gid=id;f.dataset.guestId=prev.id;
+  mealState[id]={starter:prev.starter||'',main:prev.main||''};
+  f.querySelector('[name=allergies]').value=prev.allergies||'';
+  f.querySelector('[name=shuttle]').value=prev.shuttle||'';
+  const shuttle=f.querySelector('.shuttle');shuttle.hidden=prev.attending!=='yes';
   const diet=f.querySelector('.dietary'),ta=diet.querySelector('textarea');ta.value=prev.dietary||'';
   f.querySelectorAll('.att input').forEach(r=>{r.name='att'+id;r.checked=r.value===prev.attending;
-    r.onchange=renderMeals});
+    r.onchange=()=>{shuttle.hidden=r.value!=='yes';renderMeals()}});
   list.append(frag);renumber();renderMeals();
   // The Night Before: one answer per named guest
+  if(!prev.fridayInvited)return;
   const fr=document.getElementById('friday-template').content.cloneNode(true).querySelector('.fri-guest');
   fr.dataset.gid=id;fr.querySelector('.fri-name').textContent=(first+' '+last).trim();
   fr.querySelectorAll('input').forEach(r=>{r.name='fri'+id;r.checked=r.value===prev.friday});
@@ -854,9 +864,12 @@ let inviteCode='';
 if(!RSVP_ENDPOINT)document.getElementById('rsvp-demo').hidden=false;
 function findMsg(m){findStatus.hidden=!m;findStatus.textContent=m||''}
 async function lookup(q){
-  if(!RSVP_ENDPOINT)return{found:true,code:'PREVIEW',invitation:'Sarah & Michael',fridayInvited:true,guests:[{firstName:'Sarah',surname:'Example'},{firstName:'Michael',surname:'Example'}]};
+  if(!RSVP_ENDPOINT)return{found:true,code:'PREVIEW',invitation:'Sarah & Michael',fridayInvited:true,guests:[{id:'preview-1',firstName:'Sarah',surname:'Example',fridayInvited:true},{id:'preview-2',firstName:'Michael',surname:'Example',fridayInvited:true}]};
   const r=await fetch(RSVP_ENDPOINT+'?action=lookup&q='+encodeURIComponent(q));
-  return r.json();
+  if(!r.ok)throw new Error('Lookup failed');
+  const result=await r.json();
+  if(result.error)throw new Error(result.error);
+  return result;
 }
 function joinNames(gs){
   const same=gs.length>1&&gs.every(g=>g.surname===gs[0].surname);
@@ -864,8 +877,8 @@ function joinNames(gs){
   const list=firsts.length>1?firsts.slice(0,-1).join(', ')+' & '+firsts[firsts.length-1]:firsts[0];
   return same?list+' '+gs[0].surname:gs.map(g=>g.firstName+' '+g.surname).join(' & ');
 }
-function openInvitation(res){
-  inviteCode=res.code||'';fridayInvited=!!res.fridayInvited;
+function openInvitation(res,code){
+  inviteCode=code;fridayInvited=res.guests.some(g=>g.fridayInvited);
   list.replaceChildren();fridayList.replaceChildren();Object.keys(mealState).forEach(k=>delete mealState[k]);
   res.guests.forEach(g=>addGuest(g.firstName,g.surname,g));
   document.getElementById('invite-names').textContent=joinNames(res.guests);
@@ -874,17 +887,19 @@ function openInvitation(res){
   findBox.hidden=true;rsvpForm.hidden=false;status.hidden=true;
   rsvpForm.querySelectorAll('fieldset.reach,.form-foot,.named-note').forEach(el=>el.hidden=false);
   document.getElementById('meal-section').hidden=!SHOW_MENU;
+  rsvpForm.querySelectorAll('.send-rsvp').forEach(button=>button.disabled=!!res.closed);
+  if(res.closed)show('The RSVP deadline has passed. Please contact us if you need to make a change.',true);
   try{rsvpForm.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}
 }
 findForm.onsubmit=async e=>{
   e.preventDefault();
   const q=document.getElementById('find-q').value.trim();
-  if(!q&&RSVP_ENDPOINT)return findMsg('Please enter your full name or the code on your invitation.');
+  if(!q&&RSVP_ENDPOINT)return findMsg('Please enter the code on your invitation.');
   findBtn.disabled=true;findBtn.textContent='Looking…';findMsg('');
   try{
     const res=await lookup(q);
-    if(!res||!res.found||!res.guests||!res.guests.length){findMsg('We couldn’t find that invitation. Please check the spelling of your full name, or try the code on your invitation.');return}
-    openInvitation(res);
+    if(!res||!res.found||!res.guests||!res.guests.length){findMsg('We couldn’t find that invitation. Please check the private link or code we sent you.');return}
+    openInvitation(res,q);
   }catch(err){findMsg('Something went wrong looking up your invitation. Please try again in a moment.')}
   finally{findBtn.disabled=false;findBtn.textContent='Find my invitation'}
 };
@@ -892,9 +907,9 @@ findForm.onsubmit=async e=>{
   let code='';try{code=new URLSearchParams(location.search).get('invite')||''}catch(_){}
   if(!code)return;
   document.getElementById('find-q').value=code;
-  try{const res=await lookup(code);if(res&&res.found&&res.guests&&res.guests.length){if(TABS&&window.showPage){history.replaceState(null,'',location.search+'#rsvp');showPage('rsvp')}openInvitation(res);setTimeout(()=>{try{document.getElementById('rsvp').scrollIntoView()}catch(_){}} ,300)}
-      else findMsg('We couldn’t open your personal link. Please type your full name or invitation code instead.')}
-  catch(_){findMsg('We couldn’t open your personal link. Please type your full name or invitation code instead.')}
+  try{const res=await lookup(code);if(res&&res.found&&res.guests&&res.guests.length){if(TABS&&window.showPage){history.replaceState(null,'',location.search+'#rsvp');showPage('rsvp')}openInvitation(res,code);setTimeout(()=>{try{document.getElementById('rsvp').scrollIntoView()}catch(_){}} ,300)}
+      else findMsg('We couldn’t open your personal link. Please check the link or enter your invitation code below.')}
+  catch(_){findMsg('We couldn’t open your personal link. Please check the link or enter your invitation code below.')}
 })();
 document.getElementById('not-you').onclick=()=>{rsvpForm.hidden=true;findBox.hidden=false;findMsg('');const q=document.getElementById('find-q');q.value='';q.focus()};
 
@@ -906,20 +921,26 @@ form.onsubmit=async e=>{
   const guests=[...list.querySelectorAll('fieldset')].map(f=>{
     const att=f.querySelector('.att input:checked');
     const yes=att&&att.value==='yes',k=mealState[f.dataset.gid]||{};
-    const fr=fridayList.querySelector(`.fri-guest[data-gid="${f.dataset.gid}"] input:checked`);
+    const fridayRow=fridayList.querySelector(`.fri-guest[data-gid="${f.dataset.gid}"]`);
+    const fr=fridayRow?.querySelector('input:checked');
     const friday=fridayInvited&&fr?fr.value:'';
-    return{firstName:f.querySelector('[name=firstName]').value.trim(),surname:f.querySelector('[name=surname]').value.trim(),attending:att?att.value:'',friday,starter:yes?k.starter||'':'',main:yes?k.main||'':'',dietary:(yes||friday==='yes')?f.querySelector('[name=dietary]').value.trim():''}
+    return{id:f.dataset.guestId,fridayInvited:!!fridayRow,shuttle:yes?f.querySelector('[name=shuttle]').value:'',allergies:(yes||friday==='yes')?f.querySelector('[name=allergies]').value.trim():'',firstName:f.querySelector('[name=firstName]').value.trim(),surname:f.querySelector('[name=surname]').value.trim(),attending:att?att.value:'',friday,starter:yes?k.starter||'':'',main:yes?k.main||'':'',dietary:(yes||friday==='yes')?f.querySelector('[name=dietary]').value.trim():''}
   });
-  {const m=guests.find(g=>fridayInvited&&!g.friday);if(m)return show(`Please let us know if ${m.firstName} can join us on Friday evening.`,true)}
+  {const m=guests.find(g=>g.fridayInvited&&!g.friday);if(m)return show(`Please let us know if ${m.firstName} can join us on Friday evening.`,true)}
   {const m=guests.find(g=>!g.attending);if(m)return show(`Please let us know if ${m.firstName} will be joining us for the wedding.`,true)}
   if(SHOW_MENU){const miss=guests.find(g=>g.attending==='yes'&&(!g.starter||!g.main));if(miss)return show(`Please choose a ${!miss.starter?'starter':'main course'} for ${miss.firstName} ${miss.surname}.`,true)}
+  if(guests.some(g=>g.attending==='yes'&&!g.shuttle))return show('Please let us know whether each attending guest needs a shuttle.',true);
   if(!form.email.checkValidity())return show('Please add a valid email address so we can reach you.',true);
   const payload={submittedAt:new Date().toISOString(),code:inviteCode,guests,email:form.email.value.trim(),phone:form.phone.value.trim(),message:form.message.value.trim()};
   const yes=guests.filter(g=>g.attending==='yes').length;
   if(!RSVP_ENDPOINT){return show(`Preview only: ${yes} attending, ${guests.length-yes} declining. Nothing was sent, because the RSVP endpoint isn’t connected yet.`)}
   form.querySelectorAll('.send-rsvp').forEach(b=>{b.disabled=true});btn.textContent='Sending…';
   try{
-    await fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    const response=await fetch(RSVP_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    if(!response.ok)throw new Error('RSVP request failed');
+    const result=await response.json();
+    if(result.error==='closed')return show('The RSVP deadline has passed. Please contact us if you need to make a change.',true);
+    if(!result.ok||result.saved!==guests.length)throw new Error('RSVP was not confirmed');
     form.querySelectorAll('.event-block,fieldset,.form-foot,.named-note').forEach(el=>el.hidden=true);
     show(yes?'Thank you! We can’t wait to celebrate with you.':'Thank you for letting us know. You’ll be missed!');
   }catch(err){

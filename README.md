@@ -8,29 +8,28 @@ images/                     natalie-lukas.jpg (main photo, original file, unedit
 rsvp-google-apps-script.gs  free RSVP backend that saves to a Google Sheet
 ```
 
-## 1. Connect RSVPs (Google Sheet)
-**You control who is invited. Guests only control whether they attend.** Each invitation lists named
-people (an individual, a couple or a household). Guests can't add a plus-one, change a name or add
-anyone. The backend ignores anything not on the invitation.
+## 1. Connect RSVPs to the private tracker
 
-1. Create a Google Sheet, open Extensions → Apps Script, paste `rsvp-google-apps-script.gs`, and run
-   **setupSheet**. This creates the **Dashboard**, **Guest list** and **RSVP log** tabs.
-2. Fill in the Guest list, one row per person: Invitation (e.g. "Sarah & Michael"), Friday drinks
-   ("Yes" if they're invited to The Night Before), First name, Surname. `guest-list-template.csv`
-   shows the layout.
-3. Put your website address in Dashboard cell B2, then run **generateCodes**. Every invitation gets a
-   private code (e.g. NL-7K3QPX), and the **Personal RSVP link** column fills in. Send each household
-   its link. It opens their invitation directly, so they don't need to type anything.
-4. Deploy as a Web app (Execute as: Me, Access: Anyone). Then paste the `/exec` URL into
-   `const RSVP_ENDPOINT = ""` near the bottom of `index.html`. Until then the form runs in preview mode.
+Use **Natalie & Lukas — Wedding Guest Management 2027** in Google Drive. It has five tabs:
+Guests, Invitations, Menu totals, Friday evening and Dashboard.
 
-Guests can also find their invitation by typing their code or their full name. Set
-`ALLOW_NAME_LOOKUP = false` to allow codes and links only. Only an exact match opens an invitation,
-so nobody can browse the list. Guests can come back with the same link and update their answers.
+1. Open the tracker, choose Extensions → Apps Script, paste `rsvp-google-apps-script.gs` into
+   the editor, save, and run **setup** as the tracker owner.
+2. In Dashboard, set the website URL and RSVP deadline. The deadline runs through the end
+   of the chosen day in Johannesburg. A blank deadline leaves replies open.
+3. Add one row per person in Guests. Use a unique group name for each invitation and give
+   people sharing an invitation exactly the same group name. Set Approved guest to Yes and
+   mark Friday evening invitation individually. Use Wedding RSVP → Sync invitations to create IDs
+   and links. Run it again after adding guests or changing group names.
+4. Deploy the Apps Script project as a Web app, with Execute as set to Me and access set to Anyone.
+   Set `RSVP_ENDPOINT` to the resulting `/exec` URL in both HTML layouts. Keep the tracker’s
+   sharing restricted to the organisers. Deploy a new script version when backend code changes.
+5. Verify the live connection with dummy records before sending real links. Send each group
+   only its own link from Invitations. Guests can reopen the link and update their RSVP
+   until the deadline. The sheet holds the latest answers and preserves the first submission date.
 
-**Dashboard:** total invited, confirmed, declined and outstanding guests; Friday invited and attending;
-everyone's dietary requirements; the invitations that still have to reply; and the Friday attendees.
-Every RSVP is also emailed to lmbester@yahoo.com. To export, use Guest list → File → Download → CSV.
+The website shows a confirmation after the backend reports a successful save. Keep dish names
+and dietary tags in sync between both layouts and the Menu totals tab if the menu changes.
 
 ## Two layouts
 - `index.html`: one long scrolling page with a MENU button.
@@ -51,8 +50,3 @@ All three provide HTTPS automatically.
 - Childminding details, once the nanny is arranged (Guest guide → "Little ones")
 - RSVP deadline
 - The Night Before venue and time, if you want to show them
-
-## 4. Turning on the wedding menu
-The menu with starter and main choices is built in but hidden for now. To show it in the RSVP form,
-open `index.html`, find `const SHOW_MENU = false;` near the bottom and change it to `true`.
-Guests' choices then appear in the Starter and Main meal columns of your RSVP sheet and in the RSVP emails.
