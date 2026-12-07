@@ -187,20 +187,26 @@ function doPost(e) {
         const answer = answers.get(r[COL.id]);
         const fridayInvited = r[COL.fridayInvite] === 'Yes';
         if (!answer || !YES_NO.includes(answer.attending) ||
-            (fridayInvited ? !YES_NO.includes(answer.friday) : Boolean(answer.friday))) {
+            (answer.friday !== undefined && (fridayInvited ? !YES_NO.includes(answer.friday) : Boolean(answer.friday)))) {
           return json_({ ok: false, error: 'invalid' });
         }
         const attending = answer.attending === 'yes';
-        if (attending && (!starters.has(answer.starter) || !mains.has(answer.main) || !YES_NO.includes(answer.shuttle))) {
+        const menuAnswered = answer.starter !== undefined || answer.main !== undefined;
+        const shuttleAnswered = answer.shuttle !== undefined;
+        if (attending && ((menuAnswered && (!starters.has(answer.starter) || !mains.has(answer.main))) ||
+            (shuttleAnswered && !YES_NO.includes(answer.shuttle)))) {
           return json_({ ok: false, error: 'invalid' });
         }
-        const eating = attending || answer.friday === 'yes';
+        const friday = answer.friday === undefined ? r[COL.friday] : fridayInvited ? attendance_(answer.friday) : '';
+        const eating = attending || (fridayInvited && friday === 'Attending');
         updates.push({ row, wedding: [
-          attendance_(answer.attending), attending ? answer.starter : '', attending ? answer.main : '',
+          attendance_(answer.attending),
+          menuAnswered ? (attending ? answer.starter : '') : r[COL.starter],
+          menuAnswered ? (attending ? answer.main : '') : r[COL.main],
           eating ? literal_(answer.allergies, 1000) : '', eating ? literal_(answer.dietary, 1000) : '',
         ], reply: [
-          fridayInvited ? attendance_(answer.friday) : '',
-          attending ? (answer.shuttle === 'yes' ? 'Yes' : 'No') : '',
+          friday,
+          shuttleAnswered ? (attending ? (answer.shuttle === 'yes' ? 'Yes' : 'No') : '') : r[COL.shuttle],
           r[COL.firstReply] || now, now, literal_(data.email, 254), literal_(data.phone, 50), literal_(data.message, 2000),
         ] });
       }

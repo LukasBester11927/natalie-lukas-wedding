@@ -457,6 +457,7 @@ html.tabs .tabbar{position:sticky;top:0;z-index:25;display:flex;align-items:cent
   .t-full{display:none}.t-short{display:inline}
 }
 @media (max-width:360px){.tab-links a{padding:8px 9px!important;font-size:14px!important}}
+.home-photo-break{width:min(720px,100%);height:0;border:0;border-top:1px solid #ded8d1;margin:clamp(36px,8vw,112px) auto}
 </style>
 </head>
 <body>
@@ -489,6 +490,7 @@ html.tabs .tabbar{position:sticky;top:0;z-index:25;display:flex;align-items:cent
     <figure class="hero-photo">
       <img src="images/natalie-lukas.jpg" width="2576" height="2102" alt="Natalie and Lukas smiling at each other by the sea in Cape Town, mountains behind them" fetchpriority="high">
     </figure>
+    <hr class="home-photo-break">
     <div class="intro-details">
       <p class="tagline">We can’t wait to celebrate our wedding with you.</p>
       <h2 class="date">Saturday, 2 October 2027</h2>
@@ -790,7 +792,9 @@ html.tabs .tabbar{position:sticky;top:0;z-index:25;display:flex;align-items:cent
 const TABS = document.documentElement.classList.contains("tabs");
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbykLjznDRGQygs8zYc0c-CqjXjB44gkjeHY_0-Obmt0P57nwQxr7UsYBvfi_a_9ZjIwYw/exec";
 // Wedding menu: set to true to show the menu and starter/main choices in the RSVP form
-const SHOW_MENU = true;
+const SHOW_MENU = false;
+const SHOW_FRIDAY_RSVP = false;
+const SHOW_SHUTTLE_RSVP = false;
 const WEDDING_START = new Date("2027-10-02T13:30:00+02:00"); // church ceremony
 const MAPS_URL = "https://www.google.com/maps/dir/?api=1&destination=Plaisir+Wine+Estate%2C+Franschhoek";
 /* ==================================================== */
@@ -910,13 +914,13 @@ function addGuest(first,last,prev){
   mealState[id]={starter:prev.starter||'',main:prev.main||''};
   f.querySelector('[name=allergies]').value=prev.allergies||'';
   f.querySelector('[name=shuttle]').value=prev.shuttle||'';
-  const shuttle=f.querySelector('.shuttle');shuttle.hidden=prev.attending!=='yes';
+  const shuttle=f.querySelector('.shuttle');shuttle.hidden=!SHOW_SHUTTLE_RSVP||prev.attending!=='yes';
   const diet=f.querySelector('.dietary'),ta=diet.querySelector('textarea');ta.value=prev.dietary||'';
   f.querySelectorAll('.att input').forEach(r=>{r.name='att'+id;r.checked=r.value===prev.attending;
-    r.onchange=()=>{shuttle.hidden=r.value!=='yes';renderMeals()}});
+    r.onchange=()=>{shuttle.hidden=!SHOW_SHUTTLE_RSVP||r.value!=='yes';renderMeals()}});
   list.append(frag);renumber();renderMeals();
   // The Night Before: one answer per named guest
-  if(!prev.fridayInvited)return;
+  if(!SHOW_FRIDAY_RSVP||!prev.fridayInvited)return;
   const fr=document.getElementById('friday-template').content.cloneNode(true).querySelector('.fri-guest');
   fr.dataset.gid=id;fr.querySelector('.fri-name').textContent=(first+' '+last).trim();
   fr.querySelectorAll('input').forEach(r=>{r.name='fri'+id;r.checked=r.value===prev.friday});
@@ -945,7 +949,7 @@ function joinNames(gs){
   return same?list+' '+gs[0].surname:gs.map(g=>g.firstName+' '+g.surname).join(' & ');
 }
 function openInvitation(res,code){
-  inviteCode=code;fridayInvited=res.guests.some(g=>g.fridayInvited);
+  inviteCode=code;fridayInvited=SHOW_FRIDAY_RSVP&&res.guests.some(g=>g.fridayInvited);
   list.replaceChildren();fridayList.replaceChildren();Object.keys(mealState).forEach(k=>delete mealState[k]);
   res.guests.forEach(g=>addGuest(g.firstName,g.surname,g));
   document.getElementById('invite-names').textContent=joinNames(res.guests);
@@ -998,12 +1002,12 @@ form.onsubmit=async e=>{
     const fridayRow=fridayList.querySelector(`.fri-guest[data-gid="${f.dataset.gid}"]`);
     const fr=fridayRow?.querySelector('input:checked');
     const friday=fridayInvited&&fr?fr.value:'';
-    return{id:f.dataset.guestId,fridayInvited:!!fridayRow,shuttle:yes?f.querySelector('[name=shuttle]').value:'',allergies:(yes||friday==='yes')?f.querySelector('[name=allergies]').value.trim():'',firstName:f.querySelector('[name=firstName]').value.trim(),surname:f.querySelector('[name=surname]').value.trim(),attending:att?att.value:'',friday,starter:yes?k.starter||'':'',main:yes?k.main||'':'',dietary:(yes||friday==='yes')?f.querySelector('[name=dietary]').value.trim():''}
+    return{id:f.dataset.guestId,fridayInvited:!!fridayRow,...(SHOW_SHUTTLE_RSVP?{shuttle:yes?f.querySelector('[name=shuttle]').value:''}:{}),allergies:(yes||friday==='yes')?f.querySelector('[name=allergies]').value.trim():'',firstName:f.querySelector('[name=firstName]').value.trim(),surname:f.querySelector('[name=surname]').value.trim(),attending:att?att.value:'',...(SHOW_FRIDAY_RSVP?{friday}:{}),...(SHOW_MENU?{starter:yes?k.starter||'':'',main:yes?k.main||'':''}:{}),dietary:(yes||friday==='yes')?f.querySelector('[name=dietary]').value.trim():''}
   });
   {const m=guests.find(g=>g.fridayInvited&&!g.friday);if(m)return show(`Please let us know if ${m.firstName} can join us on Friday evening.`,true)}
   {const m=guests.find(g=>!g.attending);if(m)return show(`Please let us know if ${m.firstName} will be joining us for the wedding.`,true)}
   if(SHOW_MENU){const miss=guests.find(g=>g.attending==='yes'&&(!g.starter||!g.main));if(miss)return show(`Please choose a ${!miss.starter?'starter':'main course'} for ${miss.firstName} ${miss.surname}.`,true)}
-  if(guests.some(g=>g.attending==='yes'&&!g.shuttle))return show('Please let us know whether each attending guest needs a shuttle.',true);
+  if(SHOW_SHUTTLE_RSVP&&guests.some(g=>g.attending==='yes'&&!g.shuttle))return show('Please let us know whether each attending guest needs a shuttle.',true);
   if(!form.email.checkValidity())return show('Please add a valid email address so we can reach you.',true);
   const payload={submittedAt:new Date().toISOString(),code:inviteCode,guests,email:form.email.value.trim(),phone:form.phone.value.trim(),message:form.message.value.trim()};
   const yes=guests.filter(g=>g.attending==='yes').length;
