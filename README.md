@@ -31,11 +31,12 @@ Guests, Invitations, Menu totals, Friday evening and Dashboard.
 The website shows a confirmation after the backend reports a successful save. Keep dish names
 and dietary tags in sync between both layouts and the Menu totals tab if the menu changes.
 
-## Two layouts
-- `index.html`: one long scrolling page with a MENU button.
-- `tabs.html`: the same content in four tabs: Home & RSVP, Where to stay, Getting here, Guest guide (which also holds Places to see and Safari).
-  Both are generated from the same code; `tabs.html` only adds `class="tabs"` to the `<html>` tag.
-  To make the tabbed version the main site, rename `tabs.html` to `index.html`.
+## Layout
+- `index.html` (the live site): tabs across the top: Home & RSVP, Where to stay, Getting here, Guest guide
+  (Guest guide also holds Places to see and Safari).
+- `scroll.html`: the same content as one long scrolling page, kept as a backup.
+- `tabs.html`: a copy of `index.html`, so older links to it keep working.
+  The only difference between the files is `class="tabs"` on the `<html>` tag.
 
 ## 2. Put it on your domain (free options)
 - **Netlify:** go to app.netlify.com/drop and drag this folder in. Then open Domain settings → Add custom domain and follow the DNS steps.

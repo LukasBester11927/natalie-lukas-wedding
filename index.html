@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tabs">
 <head>
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
@@ -432,16 +432,44 @@ section.block{padding:56px 9% 20px}
 html.tabs section.block{padding-top:40px}
 .intro-details{margin-bottom:0}
 @media (max-width:1180px){section.block{padding:44px 7% 16px}}
+
+/* Tab bar: names on the left, tabs side by side, active tab as a filled green pill */
+html.tabs{scroll-padding-top:96px}
+html.tabs .tabbar{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:center;gap:0;
+  min-height:78px;padding:12px 32px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);overflow:visible}
+.tab-brand{position:absolute;left:32px;top:50%;transform:translateY(-50%);display:flex;align-items:baseline;gap:12px;
+  text-decoration:none;padding:0!important;border:0!important;background:none!important}
+.tb-mono{font:500 30px/1 var(--hand);color:var(--green)}
+.tb-names{font:300 19px/1 var(--sans);color:var(--ink);letter-spacing:.01em;text-transform:none}
+.tab-brand,.tab-brand *{text-transform:none!important;letter-spacing:normal}
+.tab-links{display:flex;align-items:center;gap:6px}
+.tab-links a{padding:11px 22px!important;border-radius:999px;border:0!important;font:400 17px/1 var(--sans)!important;letter-spacing:.01em!important;
+  text-transform:none!important;color:var(--muted)!important;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.tab-links a:hover{color:var(--ink)!important;background:rgba(131,150,130,.10)}
+.tab-links a.active{background:var(--green);color:#fff!important}
+.t-short{display:none}
+@media (max-width:1100px){.tb-names{display:none}}
+@media (max-width:760px){
+  html.tabs .tabbar{min-height:62px;padding:10px 10px 10px 58px;justify-content:center}
+  .tab-brand{left:14px}.tb-mono{font-size:24px}
+  .tab-links{gap:2px}
+  .tab-links a{padding:9px 13px!important;font-size:15px!important}
+  .t-full{display:none}.t-short{display:inline}
+}
+@media (max-width:360px){.tab-links a{padding:8px 9px!important;font-size:14px!important}}
 </style>
 </head>
 <body>
 
 <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>MENU</button>
 <nav class="tabbar" id="tabbar" aria-label="Sections">
-  <a href="#top">Home &amp; RSVP</a>
-  <a href="#stay">Where to stay</a>
-  <a href="#travel">Getting here</a>
-  <a href="#guide">Guest guide</a>
+  <a href="#top" class="tab-brand" aria-label="Natalie &amp; Lukas, home"><span class="tb-mono">N&amp;L</span><span class="tb-names">Natalie &amp; Lukas</span></a>
+  <div class="tab-links">
+    <a href="#top"><span class="t-full">Home &amp; RSVP</span><span class="t-short">Home</span></a>
+    <a href="#stay"><span class="t-full">Where to stay</span><span class="t-short">Stay</span></a>
+    <a href="#travel"><span class="t-full">Getting here</span><span class="t-short">Travel</span></a>
+    <a href="#guide"><span class="t-full">Guest guide</span><span class="t-short">Guide</span></a>
+  </div>
 </nav>
 <nav class="menu" id="menu" aria-label="Site menu">
   <button class="close" id="menu-close" aria-label="Close menu">×</button>
@@ -807,7 +835,7 @@ if(TABS){
   const GROUPS={top:['top','rsvp'],stay:['stay'],travel:['travel'],guide:['guide','places','safari']};
   const ALL=Object.values(GROUPS).flat();
   const pageOf=id=>Object.keys(GROUPS).find(k=>GROUPS[k].includes(id))||'top';
-  const tabs=[...document.querySelectorAll('#tabbar a')];
+  const tabs=[...document.querySelectorAll('#tabbar .tab-links a')];
   const showPage=(id,scroll)=>{
     if(!ALL.includes(id))id='top';
     const page=pageOf(id);TAB_PAGE=page;
