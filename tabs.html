@@ -459,10 +459,10 @@ html.tabs .sketch{top:90px}
 
         <div id="rsvp-find">
           <h3 class="rsvp-title">Kindly RSVP</h3>
-          <p class="rsvp-lead">Open the private RSVP link we sent you, or enter its invitation code below.</p>
+          <p class="rsvp-lead">Paste your private invitation link or enter its invitation code.</p>
           <form id="find-form" novalidate>
-            <label class="sr-only" for="find-q">Invitation code</label>
-            <input id="find-q" name="q" placeholder="Invitation code" autocomplete="off" maxlength="64">
+            <label class="sr-only" for="find-q">Invitation link or code</label>
+            <input id="find-q" name="q" placeholder="Invitation link or code" autocomplete="off" maxlength="512">
             <button class="btn btn-wide" type="button" id="find-btn">Find my invitation</button>
           </form>
           <p class="find-status" id="find-status" role="status" hidden></p>
@@ -893,8 +893,15 @@ function openInvitation(res,code){
 }
 findForm.onsubmit=async e=>{
   e.preventDefault();
-  const q=document.getElementById('find-q').value.trim();
-  if(!q&&RSVP_ENDPOINT)return findMsg('Please enter the code on your invitation.');
+  const input=document.getElementById('find-q').value.trim();
+  let q=input;
+  if(/^https?:\/\//i.test(input)){
+    try{q=new URL(input).searchParams.get('invite')||''}catch(_){q=''}
+  }
+  if(RSVP_ENDPOINT&&!/^[a-f0-9]{64}$/i.test(q)){
+    return findMsg('Use the private link or copy the complete code from your invitation. A guest name or group name won’t open it.');
+  }
+  q=q.toLowerCase();
   findBtn.disabled=true;findBtn.textContent='Looking…';findMsg('');
   try{
     const res=await lookup(q);
