@@ -419,6 +419,19 @@ legend{font-weight:300;font-size:21px}
 .brasserie .b-name,.b-head .b-name{font-weight:300}
 .b-title{font-weight:400;font-size:20px}
 .b-tag-line,.b-allergy-note{font-weight:300}
+
+/* Sketches always sit centred above their section's text, on every screen size */
+.sketch-rail{position:static!important;width:auto!important;margin:0 auto 12px!important;text-align:center}
+.sketch-rail .sketch{display:block;width:min(300px,72vw)!important;margin:0 auto}
+.sketch-church .sketch{width:min(320px,74vw)!important}
+.hero-sketch{position:static!important;transform:none!important;order:-1;width:min(340px,80vw)!important;margin:34px auto 14px!important}
+.inline-sketch-top{margin:0 0 12px}
+.inline-sketch-wrap{margin-top:28px}
+/* No dead space between sections */
+section.block{padding:56px 9% 20px}
+html.tabs section.block{padding-top:40px}
+.intro-details{margin-bottom:0}
+@media (max-width:1180px){section.block{padding:44px 7% 16px}}
 </style>
 </head>
 <body>
