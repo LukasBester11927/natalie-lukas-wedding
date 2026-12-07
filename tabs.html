@@ -393,6 +393,32 @@ html.tabs .hero .intro{padding-top:40px}
 html.tabs .sketch{top:90px}
 @media (max-width:760px){html.tabs .tabbar{justify-content:space-between;gap:0;padding:0 6px}.tabbar a{padding:16px 6px 13px;font-size:11px;letter-spacing:.06em}}
 @media (max-width:350px){html.tabs .tabbar{justify-content:flex-start}}
+
+/* One typeface for all black text: Jost, as in the names at the top */
+:root{--serif:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,legend,.lede,.intro .tagline,.event h3,.b-name,.b-title,.b-tag-line,.b-allergy-note,.rsvp-names,.rsvp-title,
+.invite-names,.weekend-title,.event-name,.event-note,.fri-name,.named-note,.meal-name,.list-head,.day,.menu a,.place-link,.place-link .pl-name{font-style:normal!important}
+.block h2{font-weight:300;font-size:clamp(32px,3vw,44px);line-height:1.2;letter-spacing:.01em}
+.card h3,.list-head{font-weight:400;font-size:21px;line-height:1.3}
+.place-link,.place-link .pl-name{font-weight:300;font-size:19px;line-height:1.35}
+.menu a{font-weight:300}
+.countdown b{font-weight:300}
+.intro .tagline{font-weight:300;font-size:clamp(18px,1.6vw,21px)}
+.rsvp-names{font-weight:300;font-size:26px}
+.rsvp-title,.weekend-title{font-weight:300;font-size:24px}
+.event-name{font-weight:400;font-size:21px}
+.fri-name,.event-block .guest legend{font-weight:400;font-size:17px}
+.event-note,.named-note{font-weight:300;font-size:14.5px}
+legend{font-weight:300;font-size:21px}
+
+/* Sketches sit still beside their section heading instead of drifting down with the scroll */
+.sketch{position:static!important}
+.sketch-rail{top:120px}
+.inline-sketch-top{margin:0 0 26px}
+.inline-sketch-top .inline-sketch{width:min(240px,62vw)}
+.brasserie .b-name,.b-head .b-name{font-weight:300}
+.b-title{font-weight:400;font-size:20px}
+.b-tag-line,.b-allergy-note{font-weight:300}
 </style>
 </head>
 <body>
@@ -629,8 +655,8 @@ html.tabs .sketch{top:90px}
 
   <!-- Places to see -->
   <section class="block" id="places">
-    <div class="sketch-rail sketch-left"><img class="sketch" src="images/sketches/natalie-painting.jpg" alt="Pencil sketch of Natalie painting a mountain landscape while the two cats help" decoding="async"></div>
     <div class="wrap">
+      <div class="inline-sketch-wrap inline-sketch-top"><img class="sketch inline-sketch" src="images/sketches/natalie-painting.jpg" alt="Pencil sketch of Natalie painting a mountain landscape while the two cats help" decoding="async"></div>
       <div class="eyebrow">Stay a little longer</div>
       <h2>Some of our favourite places to see in the Cape</h2>
       <div class="places">
