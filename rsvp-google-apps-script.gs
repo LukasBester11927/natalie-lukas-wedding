@@ -98,7 +98,7 @@ function syncInvitations() {
     if (values.length) {
       invites.getRange(2, 1, values.length, 5).setValues(values);
       invites.getRange(2, 5, values.length, 1).setFormulas(values.map((_, i) => [
-        '=SUMPRODUCT(--(Guests!D$2:D=A' + (i + 2) + '),--(Guests!E$2:E="Yes"),--ISNUMBER(Guests!Q$2:Q))',
+        '=SUMPRODUCT(--(Guests!D$2:D=A' + (i + 2) + '),--(Guests!E$2:E="Yes"),--((Guests!I$2:I="Attending")+(Guests!I$2:I="Declined")>0))',
       ]));
     }
     if (oldInvites.length > values.length) {
