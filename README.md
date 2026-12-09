@@ -51,3 +51,11 @@ All three provide HTTPS automatically.
 - Childminding details, once the nanny is arranged (Guest guide → "Little ones")
 - RSVP deadline
 - The Night Before venue and time, if you want to show them
+
+## Invitation email
+`email/invitation-email.html` is the RSVP email, styled like the site. Its images are hosted in
+`images/email/`, so they load in guests' inboxes. It has two placeholders per invitation:
+`{{Invitation}}` (e.g. "Sarah & Michael") and `{{RSVP link}}` (that invitation's personal link from the
+Invitations tab). Use a Gmail mail-merge add-on with a draft made from this page, or open
+https://simplythebesters.com/email/invitation-email.html, copy everything into a new Gmail message and
+replace the two placeholders by hand.
